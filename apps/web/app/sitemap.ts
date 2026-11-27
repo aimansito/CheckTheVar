@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "daily"),
     page("/jugar", 0.9, "daily"),
     ...MODES.filter((m) => m.available).map((m) => page(`/jugar/${m.path}`, m.slug === "daily" ? 0.9 : 0.8, "daily")),
+    page("/ranking", 0.7, "daily"),
     page("/ligas", 0.7, "weekly"),
     page("/registro", 0.5, "monthly"),
     page("/entrar", 0.3, "monthly"),

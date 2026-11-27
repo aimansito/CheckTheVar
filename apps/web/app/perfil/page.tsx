@@ -8,6 +8,7 @@ import { DifficultyForm } from "@/components/leagues/LeagueForms";
 import { isCurrentUserAdmin } from "@/lib/admin";
 import { getCurrentProfile, getModeStats, getTrophies } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
+import { dailyStreakToday } from "@/lib/dates";
 import { MODES } from "@/lib/game/modes";
 
 export const metadata: Metadata = { title: "Mi perfil", robots: { index: false, follow: false } };
@@ -31,10 +32,11 @@ async function Profile({ searchParams }: { searchParams: PageProps<"/perfil">["s
   if (!profile) redirect("/entrar");
   const [modeStats, trophies, isAdmin] = await Promise.all([getModeStats(), getTrophies(), isCurrentUserAdmin(profile.id)]);
 
+  const { streak } = dailyStreakToday(profile.currentStreak, profile.lastDailyDate);
   const accuracy = profile.answersTotal ? Math.round((profile.answersCorrect / profile.answersTotal) * 100) : null;
   const stats = [
     { label: "Puntos", value: profile.totalPoints.toLocaleString("es-ES") },
-    { label: "Racha actual", value: `${profile.currentStreak} ${profile.currentStreak === 1 ? "día" : "días"}` },
+    { label: "Racha actual", value: `${streak} ${streak === 1 ? "día" : "días"}` },
     { label: "Mejor racha", value: `${profile.bestStreak} ${profile.bestStreak === 1 ? "día" : "días"}` },
     { label: "Partidas", value: profile.gamesPlayed.toLocaleString("es-ES") },
     { label: "Goles confirmados", value: accuracy === null ? "—" : `${accuracy} %` },

@@ -33,9 +33,7 @@ export async function isCurrentUserAdmin(userId: string): Promise<boolean> {
 }
 
 /** Fecha de hoy en España (los retos diarios cambian a medianoche de Madrid). */
-export function todayInSpain(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-}
+export { todayInSpain } from "./dates";
 
 /* ───────── Resumen ───────── */
 

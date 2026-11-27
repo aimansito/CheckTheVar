@@ -13,6 +13,8 @@ export type Profile = {
   gamesPlayed: number;
   answersCorrect: number;
   answersTotal: number;
+  /** Último reto diario jugado (AAAA-MM-DD, hora de España). */
+  lastDailyDate: string | null;
 };
 
 /** Perfil del usuario con sesión (o null). Lee con RLS: solo sus propias filas. */
@@ -27,7 +29,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
     supabase.from("users").select("id, username, display_name, difficulty").eq("id", user.id).maybeSingle(),
     supabase
       .from("user_stats")
-      .select("total_points, current_streak, best_streak, games_played, answers_correct, answers_total")
+      .select("total_points, current_streak, best_streak, games_played, answers_correct, answers_total, last_daily_date")
       .eq("user_id", user.id)
       .maybeSingle(),
   ]);
@@ -44,6 +46,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
     gamesPlayed: Number(stats?.games_played ?? 0),
     answersCorrect: Number(stats?.answers_correct ?? 0),
     answersTotal: Number(stats?.answers_total ?? 0),
+    lastDailyDate: (stats?.last_daily_date as string | null) ?? null,
   };
 }
 

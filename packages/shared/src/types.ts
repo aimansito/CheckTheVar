@@ -126,6 +126,31 @@ export type SessionSummary = {
   bestScore: number | null;
   /** Esta partida iguala o supera su mejor marca. */
   isBest: boolean;
+  /** Preguntas ya respondidas, en orden, con la respuesta del jugador y la correcta. */
+  answers: SummaryAnswer[];
+  /** Reto diario: número del reto (#1 = el primero). */
+  challengeNumber: number | null;
+  /** Reto diario, solo registrados: tu puesto entre los que lo han terminado hoy. */
+  dailyRank: { position: number; total: number } | null;
+};
+
+export type DailyLeaderboard = {
+  date: string;
+  number: number | null;
+  total: number;
+  me: { position: number; score: number; correct: number } | null;
+  rows: { position: number; username: string; score: number; correct: number; isMe: boolean }[];
+};
+
+export type SummaryAnswer = {
+  position: number;
+  prompt: string | null;
+  /** Lo que eligió o escribió; null si se le acabó el tiempo. */
+  yourAnswer: string | null;
+  correctAnswer: string | null;
+  isCorrect: boolean;
+  timedOut: boolean;
+  points: number;
 };
 
 /** Códigos de error de la API de partida (el texto para el usuario lo pone la UI). */

@@ -13,6 +13,9 @@ import {
   type DifficultyLevel,
   type ClueReveal,
   type ClueRetry,
+  type DailyLeaderboard,
+  REPORT_REASONS,
+  type ReportQuestionInput,
   type GameErrorCode,
   type GameModeSlug,
   type GameStart,
@@ -226,4 +229,20 @@ export async function getSummary(sessionId: string, player: Player): Promise<Ses
 
 export async function abandonGame(sessionId: string, player: Player): Promise<SessionSummary> {
   return rpc<SessionSummary>("game_abandon", { p_session: sessionId, ...who(player) });
+}
+
+/** Reporte de una pregunta ya respondida de tu partida (no duplica si ya la reportaste). */
+export async function reportQuestion(sessionId: string, player: Player, input: ReportQuestionInput): Promise<{ reported: true }> {
+  const reason = input.comment ? `${REPORT_REASONS[input.reason]} — ${input.comment}` : REPORT_REASONS[input.reason];
+  return rpc<{ reported: true }>("game_report", {
+    p_session: sessionId,
+    ...who(player),
+    p_position: input.position,
+    p_reason: reason,
+  });
+}
+
+/** Ranking del reto diario de una fecha (global o entre los miembros de tus ligas). */
+export async function getDailyLeaderboard(date: string, userId: string | null, scope: "global" | "friends"): Promise<DailyLeaderboard> {
+  return rpc<DailyLeaderboard>("daily_leaderboard", { p_date: date, p_user: userId, p_scope: scope, p_limit: 50 });
 }

@@ -54,6 +54,22 @@ export const clueSchema = z.object({
 });
 export type ClueInput = z.infer<typeof clueSchema>;
 
+/** Motivos para reportar una pregunta (el texto lo pone la UI). */
+export const REPORT_REASONS = {
+  wrong_answer: "La respuesta correcta está mal",
+  outdated: "El dato está desactualizado",
+  unclear: "La pregunta no se entiende",
+  other: "Errata u otro problema",
+} as const;
+export type ReportReason = keyof typeof REPORT_REASONS;
+
+export const reportQuestionSchema = z.object({
+  position: z.number().int().min(1).max(500),
+  reason: z.enum(Object.keys(REPORT_REASONS) as [ReportReason, ...ReportReason[]]),
+  comment: z.string().trim().max(300).optional(),
+});
+export type ReportQuestionInput = z.infer<typeof reportQuestionSchema>;
+
 /** Registro con email y contraseña. */
 export const signUpSchema = z.object({
   username: z

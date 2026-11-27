@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Corners } from "@/components/brand/Logo";
 import { getCurrentProfile, getModeStats } from "@/lib/auth";
+import { dailyStreakToday } from "@/lib/dates";
 
 const STANDINGS = [
   { pos: 1, name: "Jugador 1", pts: 2840, form: "▲" },
@@ -54,7 +55,26 @@ function Games() {
 async function GamesWithStats() {
   const profile = await getCurrentProfile();
   const bests = profile ? await getModeStats() : null;
-  return <GameTiles bests={bests} loggedIn={Boolean(profile)} />;
+  const daily = profile ? dailyStreakToday(profile.currentStreak, profile.lastDailyDate) : null;
+  return (
+    <>
+      {daily && !daily.playedToday && (
+        <Link
+          href="/jugar/diario"
+          className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-[#f5c542]/60 bg-[#f5c542]/10 px-5 py-4 transition hover:border-[#f5c542]"
+        >
+          <span>
+            <span className="block font-display text-2xl uppercase leading-tight">
+              🔥 {daily.streak > 0 ? `Tu racha de ${daily.streak} ${daily.streak === 1 ? "día" : "días"} está en juego` : "Empieza tu racha hoy"}
+            </span>
+            <span className="text-sm text-muted">Te queda el reto de hoy: 10 preguntas, iguales para todos.</span>
+          </span>
+          <span className="shrink-0 rounded-xl bg-[#f5c542] px-4 py-2.5 font-bold text-bg">Jugar</span>
+        </Link>
+      )}
+      <GameTiles bests={bests} loggedIn={Boolean(profile)} />
+    </>
+  );
 }
 
 function Leagues() {

@@ -5,6 +5,8 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   DIFFICULTY_LEVELS,
   MODE_RULES,
+  REPORT_REASONS,
+  type ReportReason,
   type ClueReveal,
   type ClueRetry,
   type DifficultyLevel,
@@ -12,12 +14,13 @@ import {
   type GameStart,
   type PublicQuestion,
   type SessionSummary,
+  type SummaryAnswer,
   type VarVerdict,
 } from "@checkthevar/shared";
 import { CheckTheVarButton } from "@/components/brand/CheckTheVarButton";
 import { Corners, VarMonitor } from "@/components/brand/Logo";
 import { DifficultyPicker } from "@/components/game/DifficultyPicker";
-import { modeBySlug } from "@/lib/game/modes";
+import { modeBySlug, type ModeInfo } from "@/lib/game/modes";
 
 /**
  * Partida de cualquier modo. La UI NO decide aciertos ni calcula puntos: todo viene del servidor.
@@ -82,6 +85,8 @@ export function Game({
   const [text, setText] = useState("");
   const [score, setScore] = useState(0);
   const [endsAt, setEndsAt] = useState<number | null>(null);
+  /** Contrarreloj: el reloj total llegó a cero. La jugada en curso se termina y se enseña. */
+  const [timeUp, setTimeUp] = useState(false);
   const submitting = useRef(false);
   const [round, setRound] = useState(needsSetup ? 0 : 1); // 0 = esperando a elegir nivel
 
@@ -137,6 +142,8 @@ export function Game({
   }, [mode, round]);
 
   const begin = () => {
+    setTimeUp(false);
+    setEndsAt(null);
     setPhase({ kind: "loading" });
     setRound((r) => r + 1);
   };
@@ -203,11 +210,19 @@ export function Game({
     const v = phase.v;
     setPhase({ kind: "loading" });
     try {
+      // Con el tiempo agotado, /next ya devuelve "done" y lleva al resumen.
       if (v.isLast) await loadSummary(session.sessionId);
       else await loadNext(session.sessionId);
     } catch (err) {
       fail(err);
     }
+  };
+
+  // Fin del reloj total. Nunca corta una jugada: si estaba respondiendo se cierra como
+  // "tiempo agotado" (y se ve la correcta); si ya pulsó CHECK THE VAR, se espera al veredicto.
+  const onTimeUp = () => {
+    setTimeUp(true);
+    if (phase.kind === "question") void check({ timeout: true });
   };
 
   if (phase.kind === "setup")
@@ -246,7 +261,7 @@ export function Game({
         modeName={info.name}
         level={levelName(q.difficulty)}
         endsAt={endsAt}
-        onTimeUp={() => session && loadNext(session.sessionId).catch(fail)}
+        onTimeUp={onTimeUp}
       />
 
       <div className="mt-5 rounded-2xl border border-line bg-surface p-5">
@@ -307,7 +322,15 @@ export function Game({
             onClick={() => (isText ? text.trim() && check({ text: text.trim() }) : selected && check({ optionId: selected }))}
           />
         )}
-        {phase.kind === "verdict" && <Verdict v={phase.v} onNext={goNext} />}
+        {phase.kind === "verdict" && (
+          <Verdict
+            v={phase.v}
+            last={phase.v.isLast || timeUp}
+            timeUp={timeUp}
+            onNext={goNext}
+            report={session ? <ReportQuestion sessionId={session.sessionId} position={q.position} /> : null}
+          />
+        )}
       </div>
 
       {needsSetup && phase.kind === "question" && (
@@ -568,7 +591,19 @@ function ReviewOverlay() {
   );
 }
 
-function Verdict({ v, onNext }: { v: VarVerdict; onNext: () => void }) {
+function Verdict({
+  v,
+  last,
+  timeUp,
+  onNext,
+  report,
+}: {
+  v: VarVerdict;
+  last: boolean;
+  timeUp: boolean;
+  onNext: () => void;
+  report: React.ReactNode;
+}) {
   return (
     <div className="w-full animate-pop">
       {v.isCorrect ? (
@@ -585,8 +620,12 @@ function Verdict({ v, onNext }: { v: VarVerdict; onNext: () => void }) {
           <p className="mt-1 font-semibold">
             {v.timedOut ? "Se acabó el tiempo." : "Anulado por poco."} Era <span className="text-var">{v.correctLabel}</span>.
           </p>
-          {v.isLast && <p className="mt-2 text-sm text-muted">Fin de la partida.</p>}
         </div>
+      )}
+      {last && (
+        <p className="mt-3 text-center font-display text-2xl uppercase text-ko" role="status">
+          {timeUp ? "¡Tiempo! Fin de la partida" : "Fin de la partida"}
+        </p>
       )}
       {v.explanation && (
         <p className="mt-3 rounded-xl border border-line border-l-4 border-l-var bg-surface p-4 text-sm text-muted">
@@ -595,8 +634,9 @@ function Verdict({ v, onNext }: { v: VarVerdict; onNext: () => void }) {
         </p>
       )}
       <button type="button" onClick={onNext} autoFocus className="mt-4 w-full rounded-xl bg-text py-3.5 font-bold text-bg hover:brightness-90">
-        {v.isLast ? "Ver mi resultado" : "Siguiente pregunta"}
+        {last ? "Ver el resumen de la partida" : "Siguiente pregunta"}
       </button>
+      <div className="mt-3 text-center">{report}</div>
     </div>
   );
 }
@@ -622,6 +662,20 @@ function Summary({ s, onAgain, onChangeLevel }: { s: SessionSummary; onAgain?: (
       {!s.isBest && s.bestScore != null && s.mode !== "league" && (
         <p className="mt-3 text-sm text-muted">Tu mejor marca: {s.bestScore.toLocaleString("es-ES")} pts</p>
       )}
+
+      {s.dailyRank && (
+        <Link
+          href="/ranking"
+          className="mx-auto mt-5 block max-w-sm rounded-2xl border border-line bg-surface px-5 py-4 transition hover:border-var"
+        >
+          <span className="block font-display text-2xl uppercase">
+            Eres el <span className="text-var">{s.dailyRank.position.toLocaleString("es-ES")}</span> de {s.dailyRank.total.toLocaleString("es-ES")} hoy
+          </span>
+          <span className="text-sm font-bold text-var">Ver el ranking →</span>
+        </Link>
+      )}
+
+      <ShareResult s={s} info={info} />
 
       {isGuest ? (
         <div className="scanlines relative mt-8 overflow-hidden rounded-2xl border border-line bg-screen p-6">
@@ -664,6 +718,174 @@ function Summary({ s, onAgain, onChangeLevel }: { s: SessionSummary; onAgain?: (
           Otros juegos
         </Link>
       </div>
+
+      {s.answers?.length ? <AnswersReview answers={s.answers} sessionId={s.sessionId} /> : null}
     </div>
+  );
+}
+
+/** Repaso de la partida: cada pregunta respondida con tu respuesta y la correcta. */
+function AnswersReview({ answers, sessionId }: { answers: SummaryAnswer[]; sessionId: string }) {
+  return (
+    <section className="mt-10 text-left">
+      <h2 className="font-display text-3xl uppercase">Resumen de la partida</h2>
+      <ol className="mt-4 space-y-2">
+        {answers.map((a) => (
+          <li
+            key={a.position}
+            className={`rounded-xl border border-l-4 bg-surface px-4 py-3 ${a.isCorrect ? "border-line border-l-var" : "border-line border-l-ko"}`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-sm font-semibold leading-snug">
+                <span className="mr-1.5 text-muted">{a.position}.</span>
+                {a.prompt ?? "Pregunta"}
+              </p>
+              <span className={`shrink-0 font-display text-lg leading-none ${a.isCorrect ? "text-var" : "text-ko"}`}>
+                {a.isCorrect ? `+${a.points}` : "0"}
+              </span>
+            </div>
+            <p className="mt-1.5 text-sm">
+              {a.isCorrect ? (
+                <>
+                  <span className="font-bold text-var">Gol confirmado:</span> {a.correctAnswer}
+                </>
+              ) : (
+                <>
+                  <span className="font-bold text-ko">{a.timedOut ? "Sin responder (tiempo)" : "Gol anulado"}</span>
+                  {!a.timedOut && a.yourAnswer && <span className="text-muted"> · dijiste {a.yourAnswer}</span>}
+                  <span className="text-muted"> · era </span>
+                  <span className="font-bold text-text">{a.correctAnswer}</span>
+                </>
+              )}
+            </p>
+            <div className="mt-1">
+              <ReportQuestion sessionId={sessionId} position={a.position} compact />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ───────── Compartir resultado ───────── */
+
+const MAX_SQUARES = 30;
+
+/** Texto estilo Wordle: sin spoilers, solo aciertos/fallos, puntos y enlace. */
+function shareText(s: SessionSummary, info: ModeInfo, origin: string): string {
+  const squares = (s.answers ?? []).map((a) => (a.isCorrect ? "🟩" : "🟥"));
+  const grid = squares.length > MAX_SQUARES ? `${squares.slice(0, MAX_SQUARES).join("")}…` : squares.join("");
+  const title = s.mode === "daily" && s.challengeNumber ? `CHECK THE VAR · Reto #${s.challengeNumber}` : `CHECK THE VAR · ${info.name}`;
+  const total = s.total ?? s.answered;
+  const rank = s.dailyRank ? ` · ${s.dailyRank.position}.º de ${s.dailyRank.total}` : "";
+  return [title, grid, `⚽ ${s.correctCount}/${total} · ${s.score.toLocaleString("es-ES")} pts${rank}`, `${origin}/jugar/${info.path}`]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function ShareResult({ s, info }: { s: SessionSummary; info: ModeInfo }) {
+  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
+  if (s.mode === "league" || !s.answers?.length) return null;
+
+  const share = async () => {
+    const text = shareText(s, info, location.origin);
+    try {
+      // En el móvil abre el menú de compartir (WhatsApp, X…); en el ordenador, copia.
+      if (typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      setState("copied");
+      setTimeout(() => setState("idle"), 2500);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return; // cerró el menú de compartir
+      setState("error");
+    }
+  };
+
+  return (
+    <div className="mt-6">
+      <button
+        type="button"
+        onClick={share}
+        className="inline-flex items-center gap-2 rounded-xl border-2 border-var bg-ok-bg px-6 py-3.5 font-bold text-var transition hover:bg-var hover:text-bg"
+      >
+        <span aria-hidden>↗</span> {state === "copied" ? "¡Copiado! Pégalo en WhatsApp o X" : "Compartir resultado"}
+      </button>
+      {state === "error" && <p className="mt-2 text-sm text-ko">No se pudo copiar. Prueba de nuevo.</p>}
+      <span className="sr-only" role="status">
+        {state === "copied" ? "Resultado copiado" : ""}
+      </span>
+    </div>
+  );
+}
+
+/* ───────── Reportar pregunta ───────── */
+
+function ReportQuestion({ sessionId, position, compact = false }: { sessionId: string; position: number; compact?: boolean }) {
+  const [state, setState] = useState<"closed" | "open" | "sending" | "done" | "error">("closed");
+  const [reason, setReason] = useState<ReportReason>("wrong_answer");
+  const [comment, setComment] = useState("");
+
+  if (state === "done") return <p className="text-xs font-semibold text-var">Gracias. El VAR revisará esta pregunta.</p>;
+  if (state === "closed")
+    return (
+      <button
+        type="button"
+        onClick={() => setState("open")}
+        className={`font-semibold text-muted underline-offset-2 hover:text-text hover:underline ${compact ? "text-xs" : "text-sm"}`}
+      >
+        ⚑ Reportar pregunta
+      </button>
+    );
+
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setState("sending");
+    try {
+      await api(`/api/game/${sessionId}/report`, {
+        method: "POST",
+        body: JSON.stringify({ position, reason, ...(comment.trim() ? { comment: comment.trim() } : {}) }),
+      });
+      setState("done");
+    } catch {
+      setState("error");
+    }
+  };
+
+  return (
+    <form onSubmit={send} className="mt-2 rounded-xl border border-line bg-bg p-4 text-left">
+      <fieldset>
+        <legend className="mb-2 text-sm font-bold">¿Qué le pasa a esta pregunta?</legend>
+        <div className="grid gap-1.5">
+          {(Object.keys(REPORT_REASONS) as ReportReason[]).map((r) => (
+            <label key={r} className="flex items-center gap-2 text-sm">
+              <input type="radio" name={`reason-${position}`} value={r} checked={reason === r} onChange={() => setReason(r)} className="accent-var" />
+              {REPORT_REASONS[r]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <textarea
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+        maxLength={300}
+        rows={2}
+        placeholder="Cuéntanos más (opcional): ¿cuál es el dato correcto?"
+        aria-label="Comentario opcional"
+        className="mt-3 block w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-var"
+      />
+      {state === "error" && <p className="mt-2 text-sm text-ko">No se pudo enviar. Prueba de nuevo.</p>}
+      <div className="mt-3 flex gap-2">
+        <button type="submit" disabled={state === "sending"} className="rounded-lg bg-text px-4 py-2 text-sm font-bold text-bg disabled:opacity-60">
+          {state === "sending" ? "Enviando…" : "Enviar reporte"}
+        </button>
+        <button type="button" onClick={() => setState("closed")} className="rounded-lg border border-line px-4 py-2 text-sm font-bold">
+          Cancelar
+        </button>
+      </div>
+    </form>
   );
 }
