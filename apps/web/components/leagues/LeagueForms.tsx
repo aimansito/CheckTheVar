@@ -5,6 +5,7 @@ import type { DifficultyLevel } from "@checkthevar/shared";
 import { Alerts, Field, LangInput, translateMessage } from "@/components/auth/AuthForms";
 import { DifficultyPicker } from "@/components/game/DifficultyPicker";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { CheckIcon, ShareIcon } from "@/components/icons";
 import { fmt } from "@/lib/i18n/config";
 import { createLeague, joinLeague, updateDifficulty, type FormState } from "@/lib/league-actions";
 
@@ -106,10 +107,20 @@ export function InviteShare({ code, leagueName }: { code: string; leagueName: st
   return (
     <div className="flex flex-wrap items-center gap-3">
       <span className="rounded-lg bg-screen px-3 py-1.5 font-display text-2xl tracking-[0.25em] text-var">{code}</span>
-      <button type="button" onClick={copy} className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold hover:border-var">
+      <button
+        type="button"
+        onClick={copy}
+        className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold hover:border-var"
+      >
+        {copied && <CheckIcon className="size-4 text-var" />}
         {copied ? t.leagues.linkCopied : t.leagues.copyLink}
       </button>
-      <button type="button" onClick={share} className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold hover:border-var">
+      <button
+        type="button"
+        onClick={share}
+        className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold hover:border-var"
+      >
+        <ShareIcon className="size-4" />
         {t.leagues.share}
       </button>
     </div>

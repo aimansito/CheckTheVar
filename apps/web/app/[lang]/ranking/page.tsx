@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getCurrentProfile } from "@/lib/auth";
@@ -93,8 +94,9 @@ async function Leaderboard({ searchParams, lang, t }: { searchParams: PageProps<
       ) : profile ? (
         <Notice>
           {t.ranking.notPlayed}{" "}
-          <Link href={href("/jugar/diario")} className="font-bold text-var hover:underline">
+          <Link href={href("/jugar/diario")} className="inline-flex items-center gap-1 font-bold text-var hover:underline">
             {t.ranking.playIt}
+            <ArrowRightIcon className="size-4" />
           </Link>
         </Notice>
       ) : (

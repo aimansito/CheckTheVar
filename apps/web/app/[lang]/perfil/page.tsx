@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ArrowRightIcon, TrophyIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { DifficultyForm } from "@/components/leagues/LeagueForms";
@@ -78,7 +79,10 @@ async function Profile({
             <span className="mr-2 rounded bg-var px-1.5 py-0.5 text-xs font-bold uppercase text-bg">Admin</span>
             {t.profile.admin}
           </span>
-          <span className="text-var">{t.profile.enter}</span>
+          <span className="inline-flex items-center gap-1 text-var">
+            {t.profile.enter}
+            <ArrowRightIcon className="size-4" />
+          </span>
         </Link>
       )}
       <p className="text-sm font-semibold uppercase tracking-wider text-var">{t.profile.kicker}</p>
@@ -97,8 +101,9 @@ async function Profile({
       {trophies.length ? (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {trophies.map((tr) => (
-            <li key={tr.id} className="rounded-2xl border border-var/60 bg-ok-bg/50 p-4 font-semibold">
-              🏆 {tr.title}
+            <li key={tr.id} className="flex items-center gap-3 rounded-2xl border border-var/60 bg-ok-bg/50 p-4 font-semibold">
+              <TrophyIcon className="size-5 text-var" />
+              {tr.title}
             </li>
           ))}
         </ul>

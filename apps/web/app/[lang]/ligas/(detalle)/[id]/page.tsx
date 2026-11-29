@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Corners } from "@/components/brand/Logo";
+import { TrophyIcon } from "@/components/icons";
 import { InviteShare } from "@/components/leagues/LeagueForms";
 import { formatWhen } from "@/lib/format";
 import { LOCALE_TAGS, fmt, getDictionary, langFromParams, localePath, type Dictionary, type Locale } from "@/lib/i18n";
@@ -65,7 +66,10 @@ async function LeagueContent({
       )}
 
       {l.champion && (
-        <p className="mt-6 inline-block rounded-md bg-var px-3 py-1 text-sm font-extrabold text-bg">{fmt(t.leagues.champion, { name: l.champion })}</p>
+        <p className="mt-6 inline-flex items-center gap-2 rounded-md bg-var px-3 py-1 text-sm font-extrabold text-bg">
+          <TrophyIcon className="size-4" />
+          {fmt(t.leagues.champion, { name: l.champion })}
+        </p>
       )}
 
       <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">

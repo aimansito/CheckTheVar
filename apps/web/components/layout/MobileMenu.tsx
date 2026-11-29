@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ArrowRightIcon } from "@/components/icons";
 
 /** Menú hamburguesa (móvil y tablet): secciones arriba y, separado, el bloque de sesión. */
 export function MobileMenu({ nav, account }: { nav: { href: string; label: string }[]; account: ReactNode }) {
@@ -18,7 +19,7 @@ export function MobileMenu({ nav, account }: { nav: { href: string; label: strin
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -49,9 +50,7 @@ export function MobileMenu({ nav, account }: { nav: { href: string; label: strin
                 <li key={item.href}>
                   <Link href={item.href} className="flex items-center justify-between border-b border-line/60 py-4 text-lg font-semibold">
                     {item.label}
-                    <span className="text-muted" aria-hidden>
-                      →
-                    </span>
+                    <ArrowRightIcon className="size-5 text-muted" />
                   </Link>
                 </li>
               ))}
