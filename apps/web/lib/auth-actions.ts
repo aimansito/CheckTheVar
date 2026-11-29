@@ -8,7 +8,12 @@ import { LIMITS, clientIp, rateLimit } from "@/lib/rate-limit";
 import { safeNext } from "@/lib/safe-next";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { getSupabaseServer } from "@/lib/supabase/server";
+import { DEFAULT_LOCALE, isLocale, localePath, type Locale } from "@/lib/i18n/config";
 
+/**
+ * error / info / fieldErrors: códigos ("bad_credentials") o mensajes de zod. Los traduce el
+ * formulario al idioma de la página (ver translateMessage en AuthForms).
+ */
 export type AuthState = {
   error?: string;
   fieldErrors?: Partial<Record<string, string>>;
@@ -18,7 +23,13 @@ export type AuthState = {
   values?: { username?: string; email?: string };
 };
 
-const TOO_MANY = "Demasiados intentos. Espera unos minutos y vuelve a probarlo.";
+const TOO_MANY = "too_many";
+
+/** Idioma del formulario (campo oculto "lang"): para redirigir a la página en ese idioma. */
+function formLang(form: FormData): Locale {
+  const v = form.get("lang");
+  return isLocale(v) ? v : DEFAULT_LOCALE;
+}
 
 /** Origen público de la web (para los enlaces de email y OAuth). */
 async function siteOrigin(): Promise<string> {
@@ -64,7 +75,7 @@ export async function signUp(_prev: AuthState, form: FormData): Promise<AuthStat
     .select("id")
     .eq("username", username) // citext: ya compara sin mayúsculas (ilike trataría "_" como comodín)
     .maybeSingle();
-  if (taken) return { fieldErrors: { username: "Ese nombre ya está cogido." }, values };
+  if (taken) return { fieldErrors: { username: "username_taken" }, values };
 
   const origin = await siteOrigin();
   const supabase = await getSupabaseServer();
@@ -79,9 +90,7 @@ export async function signUp(_prev: AuthState, form: FormData): Promise<AuthStat
     },
   });
   if (error) {
-    const msg = /registered|exists/i.test(error.message)
-      ? "Ya hay una cuenta con ese email. Prueba a iniciar sesión."
-      : "No se pudo crear la cuenta. Inténtalo de nuevo.";
+    const msg = /registered|exists/i.test(error.message) ? "email_exists" : "signup_failed";
     return { error: msg, values };
   }
 
@@ -91,7 +100,7 @@ export async function signUp(_prev: AuthState, form: FormData): Promise<AuthStat
   }
 
   if (data.user) await claimGuestPoints(data.user.id);
-  redirect(next ?? "/bienvenida");
+  redirect(localePath(formLang(form), next ?? "/bienvenida"));
 }
 
 export async function signIn(_prev: AuthState, form: FormData): Promise<AuthState> {
@@ -108,23 +117,23 @@ export async function signIn(_prev: AuthState, form: FormData): Promise<AuthStat
   const supabase = await getSupabaseServer();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error || !data.user) {
-    return { error: "Email o contraseña incorrectos.", values };
+    return { error: "bad_credentials", values };
   }
   await claimGuestPoints(data.user.id);
-  redirect(safeNext(raw.next) ?? "/perfil");
+  redirect(localePath(formLang(form), safeNext(raw.next) ?? "/perfil"));
 }
 
 /** Acceso con Google o Apple (OAuth con PKCE: el código vuelve a /auth/callback). */
 export async function signInWithProvider(form: FormData): Promise<void> {
   const parsed = oauthSchema.safeParse({ provider: form.get("provider") });
-  if (!parsed.success) redirect("/entrar?error=proveedor");
+  if (!parsed.success) redirect(localePath(formLang(form), "/entrar?error=proveedor"));
 
   const supabase = await getSupabaseServer();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: parsed.data.provider,
     options: { redirectTo: `${await siteOrigin()}/auth/callback` },
   });
-  if (error || !data.url) redirect("/entrar?error=proveedor");
+  if (error || !data.url) redirect(localePath(formLang(form), "/entrar?error=proveedor"));
   redirect(data.url);
 }
 
@@ -145,13 +154,13 @@ export async function requestPasswordReset(_prev: AuthState, form: FormData): Pr
   });
   if (error) console.error("[auth] reset falló:", error.message);
   // Misma respuesta exista o no la cuenta: no se revela qué emails están registrados.
-  return { info: "Si ese email tiene cuenta, te hemos enviado un enlace para cambiar la contraseña.", values };
+  return { info: "reset_sent", values };
 }
 
 /** Reenvía el email de confirmación de una cuenta recién creada. */
 export async function resendConfirmation(_prev: AuthState, form: FormData): Promise<AuthState> {
   const parsed = resetRequestSchema.safeParse(Object.fromEntries(form));
-  if (!parsed.success) return { error: "Email no válido." };
+  if (!parsed.success) return { error: "invalid_email" };
 
   const ip = await clientIp();
   if (!(await rateLimit(`resend:${ip}`, LIMITS.resetPerIp.limit, LIMITS.resetPerIp.windowSec)).ok) {
@@ -165,7 +174,7 @@ export async function resendConfirmation(_prev: AuthState, form: FormData): Prom
     options: { emailRedirectTo: `${await siteOrigin()}/auth/confirm` },
   });
   if (error) console.error("[auth] reenvío de confirmación falló:", error.message);
-  return { info: "Listo: te hemos enviado otro correo. Puede tardar un par de minutos." };
+  return { info: "resent" };
 }
 
 export async function updatePassword(_prev: AuthState, form: FormData): Promise<AuthState> {
@@ -176,17 +185,17 @@ export async function updatePassword(_prev: AuthState, form: FormData): Promise<
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/entrar?error=enlace");
+  if (!user) redirect(localePath(formLang(form), "/entrar?error=enlace"));
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) {
-    return { error: /same password/i.test(error.message) ? "Esa ya es tu contraseña." : "No se pudo cambiar la contraseña. Inténtalo de nuevo." };
+    return { error: /same password/i.test(error.message) ? "same_password" : "password_failed" };
   }
-  redirect("/perfil?contrasena=1");
+  redirect(localePath(formLang(form), "/perfil?contrasena=1"));
 }
 
-export async function signOut(): Promise<void> {
+export async function signOut(form: FormData): Promise<void> {
   const supabase = await getSupabaseServer();
   await supabase.auth.signOut();
-  redirect("/");
+  redirect(localePath(formLang(form), "/"));
 }

@@ -1,0 +1,546 @@
+[
+ {
+  "question_id": 1,
+  "prompt": "Em que ano a Espanha ganhou sua primeira Copa do Mundo?",
+  "explanation": "Na África do Sul 2010: 1 a 0 sobre a Holanda, gol de Iniesta na prorrogação. A segunda veio em 2026.",
+  "options": [
+   {
+    "option_id": 1,
+    "label": "1982"
+   },
+   {
+    "option_id": 2,
+    "label": "2010"
+   },
+   {
+    "option_id": 3,
+    "label": "2026"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 2,
+  "prompt": "Qual seleção ganhou a Copa do Mundo de 2010?",
+  "explanation": "A Espanha venceu a final por 1 a 0 contra a Holanda na prorrogação.",
+  "options": [
+   {
+    "option_id": 4,
+    "label": "Holanda"
+   },
+   {
+    "option_id": 5,
+    "label": "Espanha"
+   },
+   {
+    "option_id": 6,
+    "label": "Alemanha"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 3,
+  "prompt": "Quem é o maior artilheiro da história da Champions?",
+  "explanation": "Cristiano Ronaldo, com 140 gols. Messi é o segundo, com 129.",
+  "options": [
+   {
+    "option_id": 7,
+    "label": "Lionel Messi"
+   },
+   {
+    "option_id": 8,
+    "label": "Cristiano Ronaldo"
+   },
+   {
+    "option_id": 9,
+    "label": "Robert Lewandowski"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 4,
+  "prompt": "Qual time ganhou a final da Champions de 2005 em Istambul?",
+  "explanation": "O Liverpool virou um 3 a 0 contra o Milan e venceu nos pênaltis.",
+  "options": [
+   {
+    "option_id": 10,
+    "label": "AC Milan"
+   },
+   {
+    "option_id": 11,
+    "label": "Liverpool"
+   },
+   {
+    "option_id": 12,
+    "label": "Chelsea"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 5,
+  "prompt": "Quem tem mais Bolas de Ouro?",
+  "explanation": "Messi tem 8 (a última em 2023). Cristiano Ronaldo tem 5.",
+  "options": [
+   {
+    "option_id": 13,
+    "label": "Lionel Messi"
+   },
+   {
+    "option_id": 14,
+    "label": "Cristiano Ronaldo"
+   },
+   {
+    "option_id": 15,
+    "label": "Estão empatados"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 6,
+  "prompt": "Qual é a transferência mais cara da história?",
+  "explanation": "222 milhões de euros: o PSG pagou a multa rescisória de Neymar ao Barcelona em 2017.",
+  "options": [
+   {
+    "option_id": 16,
+    "label": "Mbappé para o PSG"
+   },
+   {
+    "option_id": 17,
+    "label": "Neymar para o PSG"
+   },
+   {
+    "option_id": 18,
+    "label": "João Félix para o Atlético de Madrid"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 7,
+  "prompt": "Qual destes jogadores jogou no Barcelona e no Real Madrid?",
+  "explanation": "Figo trocou o Barcelona pelo Real Madrid em 2000. Ronaldo Nazário e Laudrup também jogaram nos dois.",
+  "options": [
+   {
+    "option_id": 19,
+    "label": "Raúl González"
+   },
+   {
+    "option_id": 20,
+    "label": "Luís Figo"
+   },
+   {
+    "option_id": 21,
+    "label": "Xavi Hernández"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 8,
+  "prompt": "Qual seleção ganhou a Eurocopa de 2004?",
+  "explanation": "A Grécia venceu a final por 1 a 0 contra a anfitriã, Portugal.",
+  "options": [
+   {
+    "option_id": 22,
+    "label": "Portugal"
+   },
+   {
+    "option_id": 23,
+    "label": "França"
+   },
+   {
+    "option_id": 24,
+    "label": "Grécia"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1117,
+  "prompt": "De que país é Bernd Schuster?",
+  "explanation": "Bernd Schuster, jogou no Colônia, Barcelona, Real Madrid.",
+  "options": [
+   {
+    "option_id": 4137,
+    "label": "Alemanha"
+   },
+   {
+    "option_id": 4138,
+    "label": "Tchecoslováquia"
+   },
+   {
+    "option_id": 4139,
+    "label": "União Soviética"
+   },
+   {
+    "option_id": 4140,
+    "label": "Rússia"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1148,
+  "prompt": "De que país é Davor Šuker?",
+  "explanation": "Davor Šuker.",
+  "options": [
+   {
+    "option_id": 4261,
+    "label": "Croácia"
+   },
+   {
+    "option_id": 4262,
+    "label": "Bélgica"
+   },
+   {
+    "option_id": 4263,
+    "label": "Suíça"
+   },
+   {
+    "option_id": 4264,
+    "label": "Portugal"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1189,
+  "prompt": "De que país é Comamala?",
+  "explanation": "Arsenio Comamala López-Del Pan, jogou no Barcelona, Real Madrid, Universitary SC.",
+  "options": [
+   {
+    "option_id": 4425,
+    "label": "Espanha"
+   },
+   {
+    "option_id": 4426,
+    "label": "Holanda"
+   },
+   {
+    "option_id": 4427,
+    "label": "Bósnia e Herzegovina"
+   },
+   {
+    "option_id": 4428,
+    "label": "Chipre"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1218,
+  "prompt": "Maior artilheiro da história da Champions League: quem tem o recorde?",
+  "explanation": "140 gols em 183 jogos. Gols na Copa dos Campeões / Champions League.",
+  "options": [
+   {
+    "option_id": 4541,
+    "label": "Cristiano Ronaldo"
+   },
+   {
+    "option_id": 4542,
+    "label": "Neymar"
+   },
+   {
+    "option_id": 4543,
+    "label": "Cruyff"
+   },
+   {
+    "option_id": 4544,
+    "label": "Shevchenko"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1219,
+  "prompt": "Clube com mais Copas dos Campeões / Champions League: quem tem o recorde?",
+  "explanation": "15 títulos. Títulos da Copa dos Campeões e da Champions League.",
+  "options": [
+   {
+    "option_id": 4545,
+    "label": "Real Madrid"
+   },
+   {
+    "option_id": 4546,
+    "label": "Valencia"
+   },
+   {
+    "option_id": 4547,
+    "label": "Benfica"
+   },
+   {
+    "option_id": 4548,
+    "label": "Fiorentina"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1220,
+  "prompt": "Maior artilheiro da história das Copas do Mundo: quem tem o recorde?",
+  "explanation": "22 gols. Gols em fases finais da Copa do Mundo (2018-2026).",
+  "options": [
+   {
+    "option_id": 4549,
+    "label": "Mbappé"
+   },
+   {
+    "option_id": 4550,
+    "label": "Kane"
+   },
+   {
+    "option_id": 4551,
+    "label": "Luis Suárez"
+   },
+   {
+    "option_id": 4552,
+    "label": "Ronaldo"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1221,
+  "prompt": "Jogador com mais jogos em Copas do Mundo: quem tem o recorde?",
+  "explanation": "34 jogos. Jogos disputados em fases finais (2006-2026).",
+  "options": [
+   {
+    "option_id": 4553,
+    "label": "Messi"
+   },
+   {
+    "option_id": 4554,
+    "label": "Cruyff"
+   },
+   {
+    "option_id": 4555,
+    "label": "Figo"
+   },
+   {
+    "option_id": 4556,
+    "label": "Lamine Yamal"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1222,
+  "prompt": "Seleção com mais Copas do Mundo: quem tem o recorde?",
+  "explanation": "5 títulos. Títulos da Copa do Mundo: 1958, 1962, 1970, 1994 e 2002.",
+  "options": [
+   {
+    "option_id": 4557,
+    "label": "Brasil"
+   },
+   {
+    "option_id": 4558,
+    "label": "Argentina"
+   },
+   {
+    "option_id": 4559,
+    "label": "Alemanha"
+   },
+   {
+    "option_id": 4560,
+    "label": "Hungria"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1223,
+  "prompt": "Mais gols em uma única Copa do Mundo: quem tem o recorde?",
+  "explanation": "13 gols. Gols em um único torneio (Suécia 1958).",
+  "options": [
+   {
+    "option_id": 4561,
+    "label": "Just Fontaine"
+   },
+   {
+    "option_id": 4562,
+    "label": "Gary Lineker"
+   },
+   {
+    "option_id": 4563,
+    "label": "Franco Baresi"
+   },
+   {
+    "option_id": 4564,
+    "label": "Hugo Sánchez"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1224,
+  "prompt": "Maior artilheiro da história pela seleção (masculino): quem tem o recorde?",
+  "explanation": "146 gols por Portugal. Gols pela seleção principal.",
+  "options": [
+   {
+    "option_id": 4565,
+    "label": "Cristiano Ronaldo"
+   },
+   {
+    "option_id": 4566,
+    "label": "Lewandowski"
+   },
+   {
+    "option_id": 4567,
+    "label": "Mbappé"
+   },
+   {
+    "option_id": 4568,
+    "label": "Ronaldo"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1225,
+  "prompt": "Jogador com mais jogos por seleção (masculino): quem tem o recorde?",
+  "explanation": "234 jogos por Portugal. Jogos pela seleção principal, até 6 de outubro de 2026.",
+  "options": [
+   {
+    "option_id": 4569,
+    "label": "Cristiano Ronaldo"
+   },
+   {
+    "option_id": 4570,
+    "label": "Cruyff"
+   },
+   {
+    "option_id": 4571,
+    "label": "Totti"
+   },
+   {
+    "option_id": 4572,
+    "label": "Mbappé"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1226,
+  "prompt": "Seleção com mais Eurocopas: quem tem o recorde?",
+  "explanation": "4 títulos. Títulos da Eurocopa: 1964, 2008, 2012 e 2024.",
+  "options": [
+   {
+    "option_id": 4573,
+    "label": "Espanha"
+   },
+   {
+    "option_id": 4574,
+    "label": "Brasil"
+   },
+   {
+    "option_id": 4575,
+    "label": "Tchecoslováquia"
+   },
+   {
+    "option_id": 4576,
+    "label": "Croácia"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1227,
+  "prompt": "Jogador com mais Bolas de Ouro: quem tem o recorde?",
+  "explanation": "8 Bolas de Ouro. 2009, 2010, 2011, 2012, 2015, 2019, 2021 e 2023.",
+  "options": [
+   {
+    "option_id": 4577,
+    "label": "Messi"
+   },
+   {
+    "option_id": 4578,
+    "label": "Di Stéfano"
+   },
+   {
+    "option_id": 4579,
+    "label": "Lewandowski"
+   },
+   {
+    "option_id": 4580,
+    "label": "Cristiano Ronaldo"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1228,
+  "prompt": "Jogador com mais Chuteiras de Ouro: quem tem o recorde?",
+  "explanation": "6 Chuteiras de Ouro. Chuteira de Ouro europeia: 2009-10, 2011-12, 2012-13, 2016-17, 2017-18 e 2018-19.",
+  "options": [
+   {
+    "option_id": 4581,
+    "label": "Messi"
+   },
+   {
+    "option_id": 4582,
+    "label": "Shevchenko"
+   },
+   {
+    "option_id": 4583,
+    "label": "Eusébio"
+   },
+   {
+    "option_id": 4584,
+    "label": "Lamine Yamal"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1229,
+  "prompt": "Transferência mais cara da história: quem tem o recorde?",
+  "explanation": "222 milhões de euros. Transferência do FC Barcelona para o Paris Saint-Germain em 2017.",
+  "options": [
+   {
+    "option_id": 4585,
+    "label": "Neymar"
+   },
+   {
+    "option_id": 4586,
+    "label": "Ronaldo"
+   },
+   {
+    "option_id": 4587,
+    "label": "Haaland"
+   },
+   {
+    "option_id": 4588,
+    "label": "Figo"
+   }
+  ],
+  "clues": []
+ },
+ {
+  "question_id": 1230,
+  "prompt": "Jogador com mais jogos oficiais: quem tem o recorde?",
+  "explanation": "1.447 jogos. Jogos oficiais em todas as competições, até 14 de setembro de 2026.",
+  "options": [
+   {
+    "option_id": 4589,
+    "label": "Fábio"
+   },
+   {
+    "option_id": 4590,
+    "label": "Lev Yashin"
+   },
+   {
+    "option_id": 4591,
+    "label": "Oleg Blokhin"
+   },
+   {
+    "option_id": 4592,
+    "label": "Virgil van Dijk"
+   }
+  ],
+  "clues": []
+ }
+]

@@ -2,33 +2,37 @@
 
 import { useActionState, useState } from "react";
 import type { DifficultyLevel } from "@checkthevar/shared";
-import { Alerts, Field } from "@/components/auth/AuthForms";
+import { Alerts, Field, LangInput, translateMessage } from "@/components/auth/AuthForms";
 import { DifficultyPicker } from "@/components/game/DifficultyPicker";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { fmt } from "@/lib/i18n/config";
 import { createLeague, joinLeague, updateDifficulty, type FormState } from "@/lib/league-actions";
 
 const submit = "w-full rounded-xl bg-var py-3.5 font-bold text-bg transition hover:brightness-110 disabled:opacity-60";
 
 export function CreateLeagueForm({ defaultDifficulty }: { defaultDifficulty: DifficultyLevel }) {
+  const { t } = useI18n();
   const [state, action, pending] = useActionState<FormState, FormData>(createLeague, {});
   const fe = state.fieldErrors ?? {};
   return (
     <form action={action} className="space-y-4" noValidate>
+      <LangInput />
       <Alerts state={state} />
-      <Field label="Nombre de la liga" name="name" error={fe.name} placeholder="Los del grupo del fútbol" hint="Entre 3 y 40 caracteres." />
+      <Field label={t.leagues.nameLabel} name="name" error={fe.name} placeholder={t.leagues.namePlaceholder} hint={t.leagues.nameHint} />
       <fieldset>
-        <legend className="text-sm font-semibold">Formato</legend>
+        <legend className="text-sm font-semibold">{t.leagues.format}</legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          <FormatOption value="points" title="Por puntos" text="Todos suman sus puntos de cada jornada." defaultChecked />
-          <FormatOption value="head_to_head" title="1 contra 1" text="Un rival cada semana: victoria 3, empate 1." />
+          <FormatOption value="points" title={t.leagues.byPoints} text={t.leagues.pointsText} defaultChecked />
+          <FormatOption value="head_to_head" title={t.leagues.h2h} text={t.leagues.h2hText} />
         </div>
       </fieldset>
       <div>
-        <p className="text-sm font-semibold">Nivel de la liga</p>
-        <p className="mb-2 mt-0.5 text-xs text-muted">Todos responden las mismas preguntas de este nivel.</p>
+        <p className="text-sm font-semibold">{t.leagues.levelTitle}</p>
+        <p className="mb-2 mt-0.5 text-xs text-muted">{t.leagues.levelHint}</p>
         <DifficultyPicker name="difficulty" defaultValue={defaultDifficulty} compact />
       </div>
       <button disabled={pending} className={submit}>
-        {pending ? "Creando…" : "Crear liga"}
+        {pending ? t.leagues.creating : t.leagues.create}
       </button>
     </form>
   );
@@ -45,13 +49,15 @@ function FormatOption({ value, title, text, defaultChecked }: { value: string; t
 }
 
 export function JoinLeagueForm({ defaultCode }: { defaultCode?: string }) {
+  const { t } = useI18n();
   const [state, action, pending] = useActionState<FormState, FormData>(joinLeague, {});
   const fe = state.fieldErrors ?? {};
   return (
     <form action={action} className="space-y-3" noValidate>
+      <LangInput />
       <Alerts state={state} />
       <label className="block text-sm font-semibold" htmlFor="code">
-        Código de invitación
+        {t.leagues.codeLabel}
       </label>
       <div className="flex gap-2">
         <input
@@ -67,18 +73,19 @@ export function JoinLeagueForm({ defaultCode }: { defaultCode?: string }) {
           className={`min-w-0 flex-1 rounded-xl border bg-bg px-4 py-3 font-display text-2xl uppercase tracking-[0.25em] outline-none transition focus:border-var ${fe.code ? "border-ko" : "border-line"}`}
         />
         <button disabled={pending} className="rounded-xl bg-var px-5 font-bold text-bg hover:brightness-110 disabled:opacity-60">
-          {pending ? "…" : "Unirme"}
+          {pending ? "…" : t.leagues.join}
         </button>
       </div>
-      {fe.code && <p className="text-xs text-ko">{fe.code}</p>}
+      {fe.code && <p className="text-xs text-ko">{translateMessage(t, fe.code)}</p>}
     </form>
   );
 }
 
 /** Código + enlace de invitación, con copiar y compartir. */
 export function InviteShare({ code, leagueName }: { code: string; leagueName: string }) {
+  const { t, href } = useI18n();
   const [copied, setCopied] = useState(false);
-  const inviteUrl = () => `${window.location.origin}/ligas/unirse/${code}`;
+  const inviteUrl = () => `${window.location.origin}${href(`/ligas/unirse/${code}`)}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(inviteUrl());
@@ -91,7 +98,7 @@ export function InviteShare({ code, leagueName }: { code: string; leagueName: st
   const share = async () => {
     if (!("share" in navigator)) return copy();
     try {
-      await navigator.share({ title: leagueName, text: `Únete a mi liga "${leagueName}" en CHECK THE VAR. Código: ${code}`, url: inviteUrl() });
+      await navigator.share({ title: leagueName, text: fmt(t.leagues.shareText, { name: leagueName, code }), url: inviteUrl() });
     } catch {
       /* cancelado */
     }
@@ -100,23 +107,25 @@ export function InviteShare({ code, leagueName }: { code: string; leagueName: st
     <div className="flex flex-wrap items-center gap-3">
       <span className="rounded-lg bg-screen px-3 py-1.5 font-display text-2xl tracking-[0.25em] text-var">{code}</span>
       <button type="button" onClick={copy} className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold hover:border-var">
-        {copied ? "Enlace copiado ✓" : "Copiar enlace"}
+        {copied ? t.leagues.linkCopied : t.leagues.copyLink}
       </button>
       <button type="button" onClick={share} className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold hover:border-var">
-        Compartir
+        {t.leagues.share}
       </button>
     </div>
   );
 }
 
 export function DifficultyForm({ current }: { current: DifficultyLevel }) {
+  const { t } = useI18n();
   const [state, action, pending] = useActionState<FormState, FormData>(updateDifficulty, {});
   return (
     <form action={action} className="space-y-3">
+      <LangInput />
       <Alerts state={state} />
       <DifficultyPicker name="difficulty" defaultValue={current} />
       <button disabled={pending} className="rounded-xl border border-line bg-surface px-6 py-3 font-bold hover:border-var disabled:opacity-60">
-        {pending ? "Guardando…" : "Guardar nivel"}
+        {pending ? t.leagues.saving : t.leagues.saveLevel}
       </button>
     </form>
   );

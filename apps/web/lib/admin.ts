@@ -348,3 +348,39 @@ export async function listActions(limit = 15): Promise<ActionRow[]> {
     admin: (a.users as unknown as { username: string } | null)?.username ?? null,
   }));
 }
+
+/* ───────── Traducciones ───────── */
+
+export type TranslationRow = {
+  id: number;
+  prompt: string;
+  explanation: string | null;
+  options: { option_id: number; label: string }[];
+  clues: { position: number; clue: string }[];
+  source: string;
+  note: string | null;
+  promptEs: string | null;
+  explanationEs: string | null;
+  optionsEs: { option_id: number; label: string | null; isCorrect: boolean }[];
+  cluesEs: { position: number; clue: string }[];
+};
+
+export type TranslationList = {
+  total: number;
+  counts: Partial<Record<"pending" | "approved" | "rejected", number>>;
+  untranslated: number;
+  rows: TranslationRow[];
+};
+
+export const TRANSLATION_PAGE_SIZE = 20;
+
+export async function listTranslations(lang: "en" | "pt", status: "pending" | "approved" | "rejected", page: number): Promise<TranslationList> {
+  const { data, error } = await getSupabaseAdmin().rpc("admin_translations", {
+    p_lang: lang,
+    p_status: status,
+    p_limit: TRANSLATION_PAGE_SIZE,
+    p_offset: (page - 1) * TRANSLATION_PAGE_SIZE,
+  });
+  if (error) throw new Error(`admin_translations: ${error.message}`);
+  return data as TranslationList;
+}

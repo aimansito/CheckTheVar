@@ -18,6 +18,8 @@
     "datos:validar": "pnpm --filter @checkthevar/datos validar --",
     "datos:importar": "pnpm --filter @checkthevar/datos importar --",
     "datos:preguntas": "pnpm --filter @checkthevar/datos preguntas --",
+    "traducciones:exportar": "pnpm --filter @checkthevar/datos traducciones -- exportar",
+    "traducciones:importar": "pnpm --filter @checkthevar/datos traducciones -- importar",
     "db:types":"supabase gen types typescript --local > packages/shared/src/database.types.ts"
   },
   "devDependencies": {

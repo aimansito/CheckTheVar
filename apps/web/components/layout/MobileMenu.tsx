@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 
 /** Menú hamburguesa (móvil y tablet): secciones arriba y, separado, el bloque de sesión. */
 export function MobileMenu({ nav, account }: { nav: { href: string; label: string }[]; account: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!open) return;
@@ -15,10 +18,10 @@ export function MobileMenu({ nav, account }: { nav: { href: string; label: strin
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
+        aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
@@ -36,7 +39,7 @@ export function MobileMenu({ nav, account }: { nav: { href: string; label: strin
           <div className="absolute inset-x-0 top-full z-30 h-dvh bg-black/70" onClick={() => setOpen(false)} aria-hidden />
           <nav
             id="mobile-menu"
-            aria-label="Menú"
+            aria-label={t.nav.menu}
             // Cualquier enlace pulsado cierra el menú.
             onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
             className="absolute inset-x-0 top-full z-40 border-b border-line bg-bg px-4 pb-6 pt-2 shadow-2xl shadow-black/60"
@@ -53,8 +56,14 @@ export function MobileMenu({ nav, account }: { nav: { href: string; label: strin
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">Tu cuenta</p>
+            <p className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">{t.nav.yourAccount}</p>
             <div className="mt-3">{account}</div>
+            <p className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">{t.nav.language}</p>
+            <div className="mt-3">
+              <Suspense fallback={null}>
+                <LanguageSwitcher wide />
+              </Suspense>
+            </div>
           </nav>
         </>
       )}

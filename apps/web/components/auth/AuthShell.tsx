@@ -1,14 +1,17 @@
 import { Corners } from "@/components/brand/Logo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import type { Locale } from "@/lib/i18n";
 
 /** Marco común de las pantallas de registro y acceso. */
 export function AuthShell({
+  lang,
   title,
   accent,
   subtitle,
   children,
   footer,
 }: {
+  lang: Locale;
   title: string;
   accent: string;
   subtitle: string;
@@ -17,7 +20,7 @@ export function AuthShell({
 }) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader lang={lang} />
       <main className="glow-top flex flex-1 items-start justify-center px-4 py-12">
         <div className="w-full max-w-md">
           <div className="scanlines relative overflow-hidden rounded-2xl border border-line bg-screen px-6 py-6 text-center">

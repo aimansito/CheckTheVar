@@ -189,6 +189,12 @@ function describeAction(action: string): string {
       return "resolvió";
     case "report.dismissed":
       return "descartó";
+    case "translation.approve":
+      return "aprobó la traducción de";
+    case "translation.reject":
+      return "rechazó la traducción de";
+    case "translation.approve_bulk":
+      return "aprobó en bloque traducciones";
     default:
       return action;
   }

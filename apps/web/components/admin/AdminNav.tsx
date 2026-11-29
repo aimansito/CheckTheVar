@@ -7,6 +7,7 @@ const TABS = [
   { href: "/admin", label: "Resumen" },
   { href: "/admin/preguntas", label: "Preguntas" },
   { href: "/admin/reportes", label: "Reportes" },
+  { href: "/admin/traducciones", label: "Traducciones" },
   { href: "/admin/usuarios", label: "Usuarios" },
   { href: "/admin/ligas", label: "Ligas" },
 ];

@@ -4,7 +4,9 @@ import { Suspense } from "react";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { Logo } from "@/components/brand/Logo";
 import { requireAdmin } from "@/lib/admin";
+import { anton, inter } from "@/lib/fonts";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Panel", template: "%s · Panel CHECK THE VAR" },
@@ -12,8 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  // Layout raíz propio: el panel va siempre en español y fuera de las rutas con idioma.
   return (
-    <>
+    <html lang="es" className={`${anton.variable} ${inter.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-bg text-text font-sans">
       <header className="sticky top-0 z-30 border-b border-line/60 bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
@@ -31,7 +35,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
-    </>
+      </body>
+    </html>
   );
 }
 

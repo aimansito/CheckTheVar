@@ -143,6 +143,30 @@ export const adminReportSchema = z.object({
   resolution: z.enum(["resolved", "dismissed"]),
 });
 
+/** Revisión de una traducción desde el panel: se puede corregir el texto antes de aprobarla. */
+export const adminTranslationReviewSchema = z.object({
+  id: z.coerce.number().int().positive(),
+  lang: z.enum(["en", "pt"]),
+  decision: z.enum(["approve", "reject"]),
+  prompt: z.string().trim().min(3).max(500),
+  explanation: z.string().trim().max(1000).optional(),
+  note: z.string().trim().max(500).optional(),
+  /** Pares "option_id" → texto, con el nombre de campo "option_<id>". */
+  options: z.record(z.string().regex(/^\d+$/), z.string().trim().min(1).max(200)).default({}),
+  /** Pares "posición" → pista, con el nombre de campo "clue_<pos>". */
+  clues: z.record(z.string().regex(/^\d+$/), z.string().trim().min(1).max(300)).default({}),
+});
+
+/** Aprobar en bloque, sin cambios, las traducciones de una página del panel. */
+export const adminTranslationBulkSchema = z.object({
+  lang: z.enum(["en", "pt"]),
+  ids: z
+    .string()
+    .regex(/^\d+(,\d+)*$/)
+    .transform((s) => s.split(",").map(Number))
+    .pipe(z.array(z.number().int().positive()).max(100)),
+});
+
 export const adminQuestionFiltersSchema = z.object({
   estado: z.enum(QUESTION_STATUSES).optional().catch(undefined),
   tipo: z.enum(["quiz", "higher_lower", "guess_player", "career_path"]).optional().catch(undefined),

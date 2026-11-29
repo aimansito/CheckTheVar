@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { splitLocale } from "@/lib/i18n/config";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { CLARITY_ID } from "@/lib/site";
@@ -62,13 +64,14 @@ function loadClarity(id: string) {
 }
 
 export function CookieConsent() {
+  const { t, href } = useI18n();
   // En el servidor devolvemos "denied" para no pintar nada y evitar saltos al hidratar.
   const choice = useSyncExternalStore(subscribe, read, () => "denied" as Choice);
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const accept = useRef<HTMLButtonElement>(null);
   // En los textos legales no se bloquea la pantalla: hay que poder leer la política antes de decidir.
-  const show = Boolean(CLARITY_ID) && choice === null && !pathname.startsWith("/legal");
+  const show = Boolean(CLARITY_ID) && choice === null && !splitLocale(pathname).path.startsWith("/legal");
 
   useEffect(() => {
     if (CLARITY_ID && choice === "granted") loadClarity(CLARITY_ID);
@@ -116,17 +119,15 @@ export function CookieConsent() {
       <div className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-var">
           <span className="h-1.5 w-1.5 rounded-full bg-var" aria-hidden />
-          Revisión VAR
+          {t.cookies.kicker}
         </p>
         <h2 id="cookies-title" className="mt-3 font-display text-3xl uppercase leading-none">
-          Uso de cookies
+          {t.cookies.title}
         </h2>
         <p id="cookies-text" className="mt-3 text-sm leading-relaxed text-muted">
-          Utilizamos cookies propias, necesarias para el funcionamiento de la web, y cookies de análisis de terceros
-          para conocer cómo se usa y mejorarla. Puedes aceptarlas, rechazarlas o cambiar tu elección en cualquier
-          momento. Más información en nuestra{" "}
-          <Link href="/legal/cookies" className="text-text underline">
-            Política de cookies
+          {t.cookies.text}{" "}
+          <Link href={href("/legal/cookies")} className="text-text underline">
+            {t.cookies.policy}
           </Link>
           .
         </p>
@@ -136,7 +137,7 @@ export function CookieConsent() {
             onClick={() => decide("denied")}
             className="rounded-xl border border-line px-4 py-3 text-sm font-bold transition hover:border-muted"
           >
-            Rechazar
+            {t.cookies.reject}
           </button>
           <button
             ref={accept}
@@ -144,7 +145,7 @@ export function CookieConsent() {
             onClick={() => decide("granted")}
             className="rounded-xl bg-var px-4 py-3 text-sm font-bold text-bg transition hover:brightness-110"
           >
-            Aceptar
+            {t.cookies.accept}
           </button>
         </div>
       </div>
@@ -154,10 +155,11 @@ export function CookieConsent() {
 
 /** Enlace del pie para cambiar la elección en cualquier momento. */
 export function CookieSettingsButton({ className }: { className?: string }) {
+  const { t } = useI18n();
   if (!CLARITY_ID) return null;
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN))} className={className}>
-      Configurar cookies
+      {t.footer.cookieSettings}
     </button>
   );
 }

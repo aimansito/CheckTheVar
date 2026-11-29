@@ -24,6 +24,8 @@ import {
   type StartGameInput,
   type VarVerdict,
 } from "@checkthevar/shared";
+import { headers } from "next/headers";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { Player } from "./player";
 
@@ -70,6 +72,15 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 }
 
 const who = (p: Player) => ({ p_user: p.userId, p_guest: p.guestId });
+
+/**
+ * Idioma de la petición (cabecera x-ctv-lang que pone el juego). Las preguntas sin traducción
+ * aprobada en ese idioma salen en español: la BD hace ese respaldo.
+ */
+async function requestLang(): Promise<Locale> {
+  const v = (await headers()).get("x-ctv-lang");
+  return isLocale(v) ? v : DEFAULT_LOCALE;
+}
 
 /** Nivel por defecto del jugador (el de su perfil). */
 async function profileDifficulty(userId: string): Promise<DifficultyLevel> {
@@ -121,7 +132,7 @@ export async function nextQuestion(
   sessionId: string,
   player: Player,
 ): Promise<PublicQuestion | { done: true }> {
-  const r = await rpc<SqlNext>("game_next", { p_session: sessionId, ...who(player), p_lang: "es" });
+  const r = await rpc<SqlNext>("game_next", { p_session: sessionId, ...who(player), p_lang: await requestLang() });
   if (r.done) return { done: true };
   const { done: _done, ...question } = r;
   void _done;
@@ -130,7 +141,7 @@ export async function nextQuestion(
 }
 
 export async function revealClue(sessionId: string, player: Player, position: number): Promise<ClueReveal> {
-  return rpc<ClueReveal>("game_clue", { p_session: sessionId, ...who(player), p_position: position, p_lang: "es" });
+  return rpc<ClueReveal>("game_clue", { p_session: sessionId, ...who(player), p_position: position, p_lang: await requestLang() });
 }
 
 type SqlSubmit = {
@@ -171,7 +182,7 @@ export async function submitAnswer(
     p_position: input.position,
     p_choice: input.timeout || input.text !== undefined ? null : input.optionId,
     p_text: input.timeout || input.text === undefined ? null : normalizeAnswer(input.text),
-    p_lang: "es",
+    p_lang: await requestLang(),
   });
   // Fallo con pistas pendientes: no se puntúa todavía, sigue la misma pregunta.
   if ("retry" in res) return res;
@@ -224,11 +235,13 @@ export async function submitAnswer(
 }
 
 export async function getSummary(sessionId: string, player: Player): Promise<SessionSummary> {
-  return rpc<SessionSummary>("game_summary", { p_session: sessionId, ...who(player) });
+  return rpc<SessionSummary>("game_summary", { p_session: sessionId, ...who(player), p_lang: await requestLang() });
 }
 
 export async function abandonGame(sessionId: string, player: Player): Promise<SessionSummary> {
-  return rpc<SessionSummary>("game_abandon", { p_session: sessionId, ...who(player) });
+  await rpc<SessionSummary>("game_abandon", { p_session: sessionId, ...who(player) });
+  // El resumen que devuelve game_abandon va en español: se pide otra vez en el idioma del jugador.
+  return getSummary(sessionId, player);
 }
 
 /** Reporte de una pregunta ya respondida de tu partida (no duplica si ya la reportaste). */

@@ -9,7 +9,8 @@
     "validar": "node src/importar.ts --validar",
     "preguntas": "node src/preguntas.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "traducciones": "node src/traducciones.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2",

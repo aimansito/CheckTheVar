@@ -6,16 +6,18 @@ import { redirect } from "next/navigation";
 import { currentUserId } from "@/lib/leagues";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { DEFAULT_LOCALE, isLocale, localePath, type Locale } from "@/lib/i18n/config";
 
-export type FormState = { error?: string; fieldErrors?: Record<string, string>; info?: string };
+/** error / info / fieldErrors: códigos que traduce el formulario (ver translateMessage). */
+export type FormState = { error?: string; fieldErrors?: Record<string, string>; info?: string; vars?: Record<string, string> };
 
-const ERRORS: Record<string, string> = {
-  league_not_found: "No hay ninguna liga con ese código. Revisa que esté bien escrito.",
-  league_full: "Esa liga ya está completa.",
-  league_limit: "Ya tienes 10 ligas creadas. Elimina alguna para crear otra.",
-  not_member: "No eres miembro de esa liga.",
-  invalid_input: "Revisa los datos.",
-};
+/** Errores de la BD que tienen texto propio; el resto cae en un mensaje genérico. */
+const KNOWN = new Set(["league_not_found", "league_full", "league_limit", "not_member", "invalid_input"]);
+
+function formLang(form: FormData): Locale {
+  const v = form.get("lang");
+  return isLocale(v) ? v : DEFAULT_LOCALE;
+}
 
 function firstErrors(issues: { path: PropertyKey[]; message: string }[]) {
   const out: Record<string, string> = {};
@@ -23,17 +25,18 @@ function firstErrors(issues: { path: PropertyKey[]; message: string }[]) {
   return out;
 }
 
-async function requireUser(): Promise<string> {
+async function requireUser(lang: Locale): Promise<string> {
   const userId = await currentUserId();
-  if (!userId) redirect("/entrar?next=/ligas");
+  if (!userId) redirect(localePath(lang, "/entrar?next=/ligas"));
   return userId;
 }
 
 export async function createLeague(_prev: FormState, form: FormData): Promise<FormState> {
-  const userId = await requireUser();
+  const lang = formLang(form);
+  const userId = await requireUser(lang);
   const parsed = createLeagueSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: firstErrors(parsed.error.issues) };
-  if (!(await rateLimit(`league-create:${userId}`, 10, 3600)).ok) return { error: "Demasiadas ligas en poco tiempo. Espera un rato." };
+  if (!(await rateLimit(`league-create:${userId}`, 10, 3600)).ok) return { error: "too_many_created" };
 
   const d = DIFFICULTY_LEVELS[parsed.data.difficulty];
   const { data, error } = await getSupabaseAdmin().rpc("league_create", {
@@ -45,39 +48,41 @@ export async function createLeague(_prev: FormState, form: FormData): Promise<Fo
     p_max: d.max,
     p_old: d.oldEra,
   });
-  if (error) return { error: ERRORS[error.message] ?? "No se pudo crear la liga. Inténtalo de nuevo." };
-  redirect(`/ligas/${data}?nueva=1`);
+  if (error) return { error: KNOWN.has(error.message) ? error.message : "create_failed" };
+  redirect(localePath(lang, `/ligas/${data}?nueva=1`));
 }
 
 export async function joinLeague(_prev: FormState, form: FormData): Promise<FormState> {
-  const userId = await requireUser();
+  const lang = formLang(form);
+  const userId = await requireUser(lang);
   const parsed = joinLeagueSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: firstErrors(parsed.error.issues) };
   // Frena el probar códigos a ciegas.
-  if (!(await rateLimit(`league-join:${await clientIp()}`, 20, 3600)).ok) return { error: "Demasiados intentos. Espera un rato." };
+  if (!(await rateLimit(`league-join:${await clientIp()}`, 20, 3600)).ok) return { error: "too_many_attempts" };
 
   const { data, error } = await getSupabaseAdmin().rpc("league_join", { p_user: userId, p_code: parsed.data.code });
-  if (error) return { error: ERRORS[error.message] ?? "No se pudo unir a la liga." };
-  redirect(`/ligas/${data}`);
+  if (error) return { error: KNOWN.has(error.message) ? error.message : "join_failed" };
+  redirect(localePath(lang, `/ligas/${data}`));
 }
 
 export async function leaveLeague(form: FormData): Promise<void> {
-  const userId = await requireUser();
+  const lang = formLang(form);
+  const userId = await requireUser(lang);
   const leagueId = Number(form.get("leagueId"));
-  if (!Number.isInteger(leagueId) || leagueId <= 0) redirect("/ligas");
+  if (!Number.isInteger(leagueId) || leagueId <= 0) redirect(localePath(lang, "/ligas"));
   const { error } = await getSupabaseAdmin().rpc("league_leave", { p_user: userId, p_league: leagueId });
   if (error && error.message !== "not_member") console.error("[ligas] league_leave:", error.message);
-  revalidatePath("/ligas");
-  redirect("/ligas");
+  revalidatePath("/[lang]/ligas", "page");
+  redirect(localePath(lang, "/ligas"));
 }
 
 export async function updateDifficulty(_prev: FormState, form: FormData): Promise<FormState> {
   const userId = await currentUserId();
-  if (!userId) redirect("/entrar");
+  if (!userId) redirect(localePath(formLang(form), "/entrar"));
   const parsed = difficultySchema.safeParse(Object.fromEntries(form));
-  if (!parsed.success) return { error: "Elige un nivel." };
+  if (!parsed.success) return { error: "pick_level" };
   const { error } = await getSupabaseAdmin().rpc("user_set_difficulty", { p_user: userId, p_level: parsed.data.difficulty });
-  if (error) return { error: "No se pudo guardar. Inténtalo de nuevo." };
-  revalidatePath("/perfil");
-  return { info: `Nivel guardado: ${DIFFICULTY_LEVELS[parsed.data.difficulty].name}.` };
+  if (error) return { error: "save_failed" };
+  revalidatePath("/[lang]/perfil", "page");
+  return { info: "level_saved", vars: { level: parsed.data.difficulty } };
 }

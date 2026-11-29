@@ -1,24 +1,33 @@
 import type { MetadataRoute } from "next";
 import { MODES } from "@/lib/game/modes";
+import { LOCALES, LOCALE_TAGS, localePath } from "@/lib/i18n/config";
 import { LEGAL_DOCS } from "@/lib/legal";
 import { SITE_URL } from "@/lib/site";
 
-/** Páginas públicas que queremos en Google. Las privadas están bloqueadas en robots.ts. */
+/**
+ * Páginas públicas que queremos en Google, en cada idioma y enlazadas entre sí (hreflang).
+ * Las privadas están bloqueadas en robots.ts.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const page = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly" | "yearly") => ({
-    url: `${SITE_URL}${path}`,
-    changeFrequency,
-    priority,
-  });
-
-  return [
-    page("/", 1, "daily"),
-    page("/jugar", 0.9, "daily"),
-    ...MODES.filter((m) => m.available).map((m) => page(`/jugar/${m.path}`, m.slug === "daily" ? 0.9 : 0.8, "daily")),
-    page("/ranking", 0.7, "daily"),
-    page("/ligas", 0.7, "weekly"),
-    page("/registro", 0.5, "monthly"),
-    page("/entrar", 0.3, "monthly"),
-    ...Object.keys(LEGAL_DOCS).map((slug) => page(`/legal/${slug}`, 0.1, "yearly")),
+  const pages: [string, number, "daily" | "weekly" | "monthly" | "yearly"][] = [
+    ["/", 1, "daily"],
+    ["/jugar", 0.9, "daily"],
+    ...MODES.filter((m) => m.available).map((m): [string, number, "daily"] => [`/jugar/${m.path}`, m.slug === "daily" ? 0.9 : 0.8, "daily"]),
+    ["/ranking", 0.7, "daily"],
+    ["/ligas", 0.7, "weekly"],
+    ["/registro", 0.5, "monthly"],
+    ["/entrar", 0.3, "monthly"],
+    ...Object.keys(LEGAL_DOCS).map((slug): [string, number, "yearly"] => [`/legal/${slug}`, 0.1, "yearly"]),
   ];
+
+  return pages.flatMap(([path, priority, changeFrequency]) => {
+    const languages = Object.fromEntries(LOCALES.map((l) => [LOCALE_TAGS[l], `${SITE_URL}${localePath(l, path)}`]));
+    return LOCALES.map((lang) => ({
+      url: `${SITE_URL}${localePath(lang, path)}`,
+      changeFrequency,
+      // El español es el idioma principal: las otras versiones, un poco por debajo.
+      priority: lang === "es" ? priority : Math.round(priority * 0.9 * 10) / 10,
+      alternates: { languages },
+    }));
+  });
 }

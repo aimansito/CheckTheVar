@@ -1,36 +1,48 @@
 import Link from "next/link";
 import type { ModeStats } from "@/lib/auth";
 import { MODES } from "@/lib/game/modes";
+import { LOCALE_TAGS, fmt, getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 /**
  * Cuadrícula de juegos: miniatura + "JUGAR" + nombre. Se usa en la portada y en /jugar.
  * Solo presenta; las mejores marcas llegan ya calculadas del servidor.
  */
-export function GameTiles({ bests, loggedIn, withLeague = true }: { bests: ModeStats | null; loggedIn: boolean; withLeague?: boolean }) {
+export function GameTiles({
+  lang,
+  bests,
+  loggedIn,
+  withLeague = true,
+}: {
+  lang: Locale;
+  bests: ModeStats | null;
+  loggedIn: boolean;
+  withLeague?: boolean;
+}) {
+  const t = getDictionary(lang);
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-5">
       {MODES.map((m) => {
         const locked = !m.free && !loggedIn;
         const best = bests?.[m.slug];
-        const badge = !m.available ? "Pronto" : m.free ? "Gratis" : locked ? "Con cuenta" : null;
+        const badge = !m.available ? t.tiles.soon : m.free ? t.tiles.free : locked ? t.tiles.withAccount : null;
         return (
           <li key={m.slug}>
             <Tile
-              href={m.available ? `/jugar/${m.path}` : null}
-              name={m.name}
-              action={!m.available ? "Próximamente" : locked ? "Crear cuenta" : "Jugar"}
+              href={m.available ? localePath(lang, `/jugar/${m.path}`) : null}
+              name={t.modes[m.slug]?.name ?? m.name}
+              action={!m.available ? t.tiles.comingSoon : locked ? t.tiles.createAccount : t.common.play}
               badge={badge}
               highlight={m.free}
-              note={best && best.gamesPlayed > 0 ? `Mejor: ${best.bestScore.toLocaleString("es-ES")}` : null}
+              note={best && best.gamesPlayed > 0 ? fmt(t.tiles.best, { n: best.bestScore.toLocaleString(LOCALE_TAGS[lang]) }) : null}
             >
-              <Thumb slug={m.slug} />
+              <Thumb slug={m.slug} caption={t.tiles.untilFirstMiss} />
             </Tile>
           </li>
         );
       })}
       {withLeague && (
         <li>
-          <Tile href="/ligas" name="Liga con amigos" action="Ver ligas" badge="Temporada" highlight={false} note={null}>
+          <Tile href={localePath(lang, "/ligas")} name={t.tiles.league} action={t.tiles.seeLeagues} badge={t.tiles.season} highlight={false} note={null}>
             <LeagueThumb />
           </Tile>
         </li>
@@ -94,12 +106,12 @@ function Tile({
 
 /* ---------- Miniaturas: ilustraciones de cada modo, solo con CSS ---------- */
 
-function Thumb({ slug }: { slug: string }) {
+function Thumb({ slug, caption }: { slug: string; caption: string }) {
   switch (slug) {
     case "daily":
       return <DailyThumb />;
     case "survival":
-      return <SurvivalThumb />;
+      return <SurvivalThumb caption={caption} />;
     case "time-attack":
       return <TimeThumb />;
     case "higher-lower":
@@ -133,7 +145,7 @@ function DailyThumb() {
   );
 }
 
-function SurvivalThumb() {
+function SurvivalThumb({ caption }: { caption: string }) {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="flex gap-1.5">
@@ -142,7 +154,7 @@ function SurvivalThumb() {
         ))}
         <span className="grid size-6 place-items-center rounded-full bg-ko text-[11px] font-black text-bg">✕</span>
       </div>
-      <span className="font-display text-sm uppercase tracking-wide text-muted">Hasta el primer fallo</span>
+      <span className="font-display text-sm uppercase tracking-wide text-muted">{caption}</span>
     </div>
   );
 }
