@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -12,8 +13,13 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/legal/[slug]">): Promise<Metadata> {
+  const lang = await langFromParams(params);
   const { slug } = await params;
-  return { title: LEGAL_DOCS[slug]?.title ?? "Legal" };
+  const doc = LEGAL_DOCS[slug];
+  if (!doc) return { title: "Legal" };
+  // En inglés y portugués el texto sigue en español: no se indexa (sería contenido duplicado).
+  const meta = pageMetadata(lang, `/legal/${slug}`, doc.title, doc.intro);
+  return lang === "es" ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 /**

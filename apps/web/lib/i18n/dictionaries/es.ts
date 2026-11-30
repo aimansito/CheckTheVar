@@ -1,3 +1,4 @@
+import seo from "../seo/es";
 /**
  * Textos de la interfaz en español (idioma de referencia). Los demás idiomas tienen la misma
  * forma (`Dictionary`). Variables entre llaves: "{n}". Se rellenan con `fmt()`.
@@ -134,7 +135,7 @@ const es = {
   home: {
     h1a: "Juegos de fútbol",
     h1b: "cada día",
-    sub: "Responde, pulsa CHECK THE VAR y descubre si es gol. Sin cuenta: el reto diario. Con cuenta gratis: todos.",
+    sub: "Quiz de fútbol gratis: responde, pulsa CHECK THE VAR y descubre si es gol. Sin cuenta: el reto diario. Con cuenta gratis: todos.",
     atStake: "Tu racha de {n} {days} está en juego",
     startToday: "Empieza tu racha hoy",
     reminder: "Te queda el reto de hoy: 10 preguntas, iguales para todos.",
@@ -540,6 +541,8 @@ const es = {
     /** Aviso en los otros idiomas: los textos legales solo existen en español. */
     onlySpanish: "",
   },
+  /** Títulos, descripciones y contenido para buscadores (ver lib/i18n/seo). */
+  seo,
   notFound: {
     title: "Fuera de juego",
     text: "Esta página no existe o se ha movido.",

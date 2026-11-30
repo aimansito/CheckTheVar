@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRightIcon } from "@/components/icons";
@@ -10,8 +11,9 @@ import { getDailyLeaderboard } from "@/lib/game/service";
 import { LOCALE_TAGS, fmt, getDictionary, langFromParams, localePath, type Dictionary, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ranking">): Promise<Metadata> {
-  const t = getDictionary(await langFromParams(params)).ranking;
-  return { title: t.metaTitle, description: t.metaDescription };
+  const lang = await langFromParams(params);
+  const t = getDictionary(lang);
+  return pageMetadata(lang, "/ranking", t.seo.ranking.title, t.ranking.metaDescription);
 }
 
 export default async function RankingPage({ params, searchParams }: PageProps<"/[lang]/ranking">) {

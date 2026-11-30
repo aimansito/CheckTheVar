@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthShell } from "@/components/auth/AuthShell";
@@ -8,7 +9,9 @@ import { enabledOAuthProviders } from "@/lib/oauth";
 import { safeNext } from "@/lib/safe-next";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/entrar">): Promise<Metadata> {
-  return { title: getDictionary(await langFromParams(params)).auth.signInMeta };
+  const lang = await langFromParams(params);
+  const t = getDictionary(lang);
+  return pageMetadata(lang, "/entrar", t.auth.signInMeta, t.auth.signInSub);
 }
 
 export default async function SignInPage({ params, searchParams }: PageProps<"/[lang]/entrar">) {

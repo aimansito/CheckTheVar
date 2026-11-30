@@ -17,10 +17,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/ligas", 0.7, "weekly"],
     ["/registro", 0.5, "monthly"],
     ["/entrar", 0.3, "monthly"],
-    ...Object.keys(LEGAL_DOCS).map((slug): [string, number, "yearly"] => [`/legal/${slug}`, 0.1, "yearly"]),
   ];
+  // Los textos legales solo existen en español: solo esa versión va al sitemap.
+  const legal = Object.keys(LEGAL_DOCS).map((slug) => ({
+    url: `${SITE_URL}/legal/${slug}`,
+    changeFrequency: "yearly" as const,
+    priority: 0.1,
+  }));
 
-  return pages.flatMap(([path, priority, changeFrequency]) => {
+  return [...pages.flatMap(([path, priority, changeFrequency]) => {
     const languages = Object.fromEntries(LOCALES.map((l) => [LOCALE_TAGS[l], `${SITE_URL}${localePath(l, path)}`]));
     return LOCALES.map((lang) => ({
       url: `${SITE_URL}${localePath(lang, path)}`,
@@ -29,5 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: lang === "es" ? priority : Math.round(priority * 0.9 * 10) / 10,
       alternates: { languages },
     }));
-  });
+  }), ...legal];
 }

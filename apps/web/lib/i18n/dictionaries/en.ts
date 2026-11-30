@@ -1,3 +1,4 @@
+import seo from "../seo/en";
 import type { Dictionary } from "./es";
 
 const en: Dictionary = {
@@ -131,7 +132,7 @@ const en: Dictionary = {
   home: {
     h1a: "Football games",
     h1b: "every day",
-    sub: "Answer, hit CHECK THE VAR and find out if it's a goal. No account: the daily challenge. Free account: everything.",
+    sub: "Free football quiz: answer, hit CHECK THE VAR and find out if it's a goal. No account: the daily challenge. Free account: everything.",
     atStake: "Your {n}-{days} streak is on the line",
     startToday: "Start your streak today",
     reminder: "Today's challenge is waiting: 10 questions, the same for everyone.",
@@ -543,6 +544,8 @@ const en: Dictionary = {
     docs: "Legal documents",
     onlySpanish: "Our legal texts are only available in Spanish, which is the version that applies.",
   },
+  /** Títulos, descripciones y contenido para buscadores (ver lib/i18n/seo). */
+  seo,
   notFound: {
     title: "Offside",
     text: "This page doesn't exist or has moved.",

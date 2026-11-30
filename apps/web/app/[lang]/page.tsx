@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Corners } from "@/components/brand/Logo";
@@ -10,7 +11,9 @@ import {
 } from "@/components/icons";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { JsonLd, faqSchema, siteSchema } from "@/components/seo/JsonLd";
 import { getCurrentProfile, getModeStats } from "@/lib/auth";
+import { pageMetadata } from "@/lib/seo";
 import { dailyStreakToday } from "@/lib/dates";
 import {
   LOCALE_TAGS,
@@ -30,6 +33,12 @@ const STANDINGS = [
   { pos: 5, n: 5, pts: 2205, form: "down" },
 ];
 
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const lang = await langFromParams(params);
+  const t = getDictionary(lang).seo.home;
+  return pageMetadata(lang, "/", `CHECK THE VAR · ${t.title}`, t.description, { absoluteTitle: true });
+}
+
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const lang = await langFromParams(params);
   const t = getDictionary(lang);
@@ -40,10 +49,34 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Games lang={lang} t={t} />
         <Leagues lang={lang} t={t} />
         <HowItWorks t={t} />
+        <Faq t={t} />
         <FinalCta lang={lang} t={t} />
       </main>
       <SiteFooter lang={lang} />
+      <JsonLd data={[...siteSchema(lang, t), faqSchema(t.seo.home.faq)]} />
     </>
+  );
+}
+
+/** Preguntas frecuentes: responden a lo que la gente busca ("¿es gratis?", "¿de qué son las preguntas?"). */
+function Faq({ t }: { t: Dictionary }) {
+  return (
+    <section id="preguntas-frecuentes" className="scroll-mt-24 border-t border-line/60 sm:scroll-mt-28">
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <h2 className="font-display text-4xl uppercase">{t.seo.home.faqTitle}</h2>
+        <div className="mt-8 divide-y divide-line/60 rounded-2xl border border-line bg-surface">
+          {t.seo.home.faq.map((f) => (
+            <details key={f.q} className="group px-5 py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <ChevronDownIcon className="size-5 text-muted transition group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

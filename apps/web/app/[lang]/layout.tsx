@@ -22,14 +22,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: t.title, template: "%s · CHECK THE VAR" },
     description: t.description,
     applicationName: SITE_NAME,
-    // Las versiones en otros idiomas (hreflang) de cada página van en sitemap.xml: el layout no
-    // sabe en qué página está y aquí apuntarían todas a la portada.
-    alternates: { canonical: "./" },
+    // Canónica, hreflang y og:url: los pone cada página pública con pageMetadata() (lib/seo.ts).
+    // Aquí no: una URL relativa apuntaría a /es/..., la ruta interna del español, que redirige.
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
       locale: t.ogLocale,
-      url: "./",
       title: t.ogTitle,
       description: t.description,
     },

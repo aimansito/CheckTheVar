@@ -1,3 +1,4 @@
+import seo from "../seo/pt";
 import type { Dictionary } from "./es";
 
 /** Português do Brasil. */
@@ -132,7 +133,7 @@ const pt: Dictionary = {
   home: {
     h1a: "Jogos de futebol",
     h1b: "todo dia",
-    sub: "Responda, aperte CHECK THE VAR e descubra se é gol. Sem conta: o desafio diário. Com conta grátis: todos.",
+    sub: "Quiz de futebol grátis: responda, aperte CHECK THE VAR e descubra se é gol. Sem conta: o desafio diário. Com conta grátis: todos.",
     atStake: "Sua sequência de {n} {days} está em jogo",
     startToday: "Comece sua sequência hoje",
     reminder: "Falta o desafio de hoje: 10 perguntas, iguais para todos.",
@@ -544,6 +545,8 @@ const pt: Dictionary = {
     docs: "Documentos legais",
     onlySpanish: "Nossos textos legais só estão disponíveis em espanhol, que é a versão válida.",
   },
+  /** Títulos, descripciones y contenido para buscadores (ver lib/i18n/seo). */
+  seo,
   notFound: {
     title: "Impedimento",
     text: "Esta página não existe ou mudou de lugar.",

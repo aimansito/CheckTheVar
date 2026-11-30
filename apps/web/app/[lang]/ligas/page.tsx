@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Corners } from "@/components/brand/Logo";
@@ -11,8 +12,9 @@ import { LOCALE_TAGS, fmt, getDictionary, langFromParams, localePath, type Dicti
 import { listLeagues, type LeagueSummary } from "@/lib/leagues";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ligas">): Promise<Metadata> {
-  const t = getDictionary(await langFromParams(params)).leagues;
-  return { title: t.metaTitle, description: t.metaDescription };
+  const lang = await langFromParams(params);
+  const t = getDictionary(lang).seo.leagues;
+  return pageMetadata(lang, "/ligas", t.title, t.description);
 }
 
 export default async function LeaguesPage({ params }: PageProps<"/[lang]/ligas">) {
