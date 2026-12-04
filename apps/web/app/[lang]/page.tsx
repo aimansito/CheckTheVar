@@ -14,6 +14,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd, faqSchema, siteSchema } from "@/components/seo/JsonLd";
 import { getCurrentProfile, getModeStats } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
+import { TOPICS } from "@/lib/topics";
 import { dailyStreakToday } from "@/lib/dates";
 import {
   LOCALE_TAGS,
@@ -49,12 +50,37 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Games lang={lang} t={t} />
         <Leagues lang={lang} t={t} />
         <HowItWorks t={t} />
+        <Topics lang={lang} t={t} />
         <Faq t={t} />
         <FinalCta lang={lang} t={t} />
       </main>
       <SiteFooter lang={lang} />
       <JsonLd data={[...siteSchema(lang, t), faqSchema(t.seo.home.faq)]} />
     </>
+  );
+}
+
+/** Enlaces a las preguntas por tema (contenido para buscadores y enlaces internos). */
+function Topics({ lang, t }: { lang: Locale; t: Dictionary }) {
+  return (
+    <section id="preguntas" className="scroll-mt-24 border-t border-line/60 sm:scroll-mt-28">
+      <div className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="font-display text-4xl uppercase">{t.seo.topicsIndex.h1}</h2>
+        <p className="mt-2 max-w-3xl text-muted">{t.seo.topicsIndex.intro}</p>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {TOPICS.map((topic) => (
+            <li key={topic.slug}>
+              <Link
+                href={localePath(lang, `/preguntas/${topic.slug}`)}
+                className="inline-block rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold transition hover:border-var"
+              >
+                {t.seo.topics[topic.slug]?.h1}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

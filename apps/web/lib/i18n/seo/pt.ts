@@ -117,11 +117,75 @@ const seo: SeoTexts = {
       faq: [{ q: "De que anos são as perguntas?", a: "De competições disputadas antes de 1995." }],
     },
     grid: {
-      title: "Grid de futebol",
-      description: "Diga um jogador que cumpra a linha e a coluna. Em breve.",
-      intro: "Em breve.",
-      points: [],
-      faq: [],
+      title: "Grid de futebol diário: adivinhe o jogador por clube, país e prêmios",
+      description:
+        "O Grid de futebol de cada dia: uma grade 3×3 em que você diz jogadores que cumpram linha e coluna (clube, país ou prêmio). 9 tentativas.",
+      intro:
+        "O Grid é um jogo de futebol diário: uma grade 3×3 com clubes nas linhas e clubes, países ou prêmios nas colunas. Em cada casa você precisa dizer um jogador que cumpra as duas condições, por exemplo um que jogou no Real Madrid e no Milan.",
+      points: [
+        "Um Grid novo todo dia, igual para todos.",
+        "9 tentativas para preencher 9 casas; não dá para repetir jogador.",
+        "No fim você vê as respostas possíveis e que porcentagem escolheu seu jogador.",
+      ],
+      faq: [
+        { q: "Quantas tentativas eu tenho?", a: "Nove. Um erro gasta uma tentativa, mas a casa continua aberta para tentar outro jogador." },
+        { q: "Quais jogadores valem?", a: "Os que aparecem na busca. Só estão os jogadores com a trajetória completa na nossa base de dados." },
+      ],
+    },
+  },
+  topicsIndex: {
+    title: "Perguntas de futebol com respostas: quiz por temas",
+    description:
+      "Perguntas de futebol com respostas para jogar com amigos: Copa do Mundo, Champions League, Eurocopa, Bola de Ouro, transferências e lendas. Depois, teste-se no quiz.",
+    h1: "Perguntas de futebol com respostas",
+    intro:
+      "Perguntas de quiz de futebol com a resposta e uma curiosidade, organizadas por tema. Use-as num desafio com amigos, para revisar ou para aquecer antes de jogar o quiz diário do CHECK THE VAR.",
+    count: "{n} perguntas",
+  },
+  topicLabels: {
+    showAnswer: "Ver resposta",
+    answer: "Resposta",
+    playTitle: "Encara perguntas novas?",
+    playText: "No jogo as perguntas são outras, mudam todo dia e você tem 20 segundos para responder.",
+    playCta: "Jogar agora",
+    moreTopics: "Mais perguntas de futebol",
+  },
+  topics: {
+    mundial: {
+      title: "Perguntas da Copa do Mundo com respostas",
+      description: "20 perguntas sobre as Copas do Mundo com resposta: campeões, finais, artilheiros e sedes. Quiz da Copa para jogar com amigos.",
+      h1: "Perguntas da Copa do Mundo com respostas",
+      intro: "Campeões, finais, artilheiros e histórias da Copa do Mundo, de 1930 até hoje. Cada pergunta tem a resposta e uma curiosidade da final.",
+    },
+    champions: {
+      title: "Perguntas da Champions League com respostas",
+      description: "20 perguntas da Champions League e da Copa dos Campeões com resposta: campeões, finais e artilheiros. Quiz da Champions.",
+      h1: "Perguntas da Champions League com respostas",
+      intro: "Finais, campeões e artilheiros da Copa dos Campeões e da Champions League. Cada pergunta tem a resposta e o placar da final.",
+    },
+    eurocopa: {
+      title: "Perguntas da Eurocopa com respostas",
+      description: "20 perguntas sobre a Eurocopa com resposta: campeões, finais e artilheiros de cada edição. Quiz da Euro para jogar com amigos.",
+      h1: "Perguntas da Eurocopa com respostas",
+      intro: "Campeões, finais e artilheiros da Eurocopa desde 1960. Cada pergunta tem a resposta e uma curiosidade da final.",
+    },
+    "balon-de-oro": {
+      title: "Perguntas da Bola de Ouro com respostas",
+      description: "20 perguntas sobre a Bola de Ouro, a Chuteira de Ouro e os prêmios da FIFA com resposta. Você sabe quem ganhou cada ano?",
+      h1: "Perguntas da Bola de Ouro com respostas",
+      intro: "Vencedores da Bola de Ouro, da Chuteira de Ouro e dos prêmios da FIFA. Cada pergunta tem a resposta e a curiosidade do prêmio.",
+    },
+    fichajes: {
+      title: "Perguntas de transferências de futebol com respostas",
+      description: "20 perguntas sobre transferências de futebol com resposta: de qual clube veio cada jogador e quanto custou. Quiz de transferências.",
+      h1: "Perguntas de transferências de futebol com respostas",
+      intro: "As grandes transferências do futebol: de qual clube veio cada jogador, em que ano e por quanto. Cada pergunta tem a resposta.",
+    },
+    leyendas: {
+      title: "Perguntas sobre lendas do futebol com respostas",
+      description: "20 perguntas sobre lendas do futebol com resposta: trajetórias, clubes e seleções dos maiores jogadores da história.",
+      h1: "Perguntas sobre lendas do futebol",
+      intro: "Clubes, seleções e carreiras dos maiores jogadores da história do futebol. Cada pergunta tem a resposta e uma curiosidade.",
     },
   },
   ogTitleA: "Manja de futebol?",

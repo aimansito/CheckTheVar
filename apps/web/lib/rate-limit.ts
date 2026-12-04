@@ -74,6 +74,8 @@ export const LIMITS = {
   gameStartPerIp: { limit: 120, windowSec: 60 },
   gameAnswerPerSession: { limit: 90, windowSec: 60 },
   reportPerSession: { limit: 15, windowSec: 10 * 60 },
+  gridGuessPerUser: { limit: 30, windowSec: 60 },
+  gridSearchPerUser: { limit: 120, windowSec: 60 },
   signInPerIp: { limit: 10, windowSec: 15 * 60 },
   signUpPerIp: { limit: 5, windowSec: 60 * 60 },
   resetPerIp: { limit: 5, windowSec: 60 * 60 },

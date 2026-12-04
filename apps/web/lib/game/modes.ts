@@ -22,6 +22,15 @@ export const MODES: ModeInfo[] = [
     available: true,
   },
   {
+    slug: "grid",
+    path: "grid",
+    name: "Grid",
+    tagline: "Nombra al jugador que cumpla la fila y la columna.",
+    howTo: "Cada día, una cuadrícula de 3×3: nombra a un jugador que cumpla la fila y la columna de cada casilla. Tienes 9 intentos.",
+    free: false,
+    available: true,
+  },
+  {
     slug: "survival",
     path: "supervivencia",
     name: "Supervivencia",
@@ -74,15 +83,6 @@ export const MODES: ModeInfo[] = [
     howTo: "10 preguntas de fútbol antiguo, 20 segundos cada una. Para los que se acuerdan de todo.",
     free: false,
     available: true,
-  },
-  {
-    slug: "grid",
-    path: "grid",
-    name: "Grid",
-    tagline: "Nombra al jugador que cumpla la fila y la columna.",
-    howTo: "Próximamente.",
-    free: false,
-    available: false,
   },
 ].map((m) => ({ ...m, available: m.available && MODE_RULES[m.slug as GameModeSlug].available })) as ModeInfo[];
 

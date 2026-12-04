@@ -94,7 +94,8 @@ export async function startGame(input: StartGameInput, player: Player): Promise<
     throw new GameError("account_required", 401);
   }
   const rule = MODE_RULES[input.mode];
-  if (!rule.available) throw new GameError("mode_not_available", 404);
+  // El Grid no es de preguntas: tiene sus propias rutas (/api/grid).
+  if (!rule.available || input.mode === "grid") throw new GameError("mode_not_available", 404);
 
   if (input.mode === "league") {
     if (!input.matchdayId || player.kind !== "user") throw new GameError("invalid_input", 400);

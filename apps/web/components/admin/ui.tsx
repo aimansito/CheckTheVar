@@ -4,6 +4,7 @@ export const STATUS_LABELS: Record<string, string> = {
   draft: "Borrador",
   review: "En revisión",
   published: "Publicada",
+  public: "Pública (web)",
   retired: "Retirada",
 };
 

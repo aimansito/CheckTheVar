@@ -145,11 +145,22 @@ export const MODE_RULES = {
   "guess-player": { name: "Adivina el jugador", kind: "guess_player", questions: 5, questionTimeMs: 90_000, durationMs: null, endsOnMiss: false, clues: true, playsPerDay: PLAYS_PER_DAY, available: true },
   "career-path": { name: "Trayectoria", kind: "career_path", questions: 5, questionTimeMs: 90_000, durationMs: null, endsOnMiss: false, clues: true, playsPerDay: PLAYS_PER_DAY, available: true },
   retro: { name: "Retro", kind: "retro", questions: 10, questionTimeMs: 20_000, durationMs: null, endsOnMiss: false, clues: false, playsPerDay: PLAYS_PER_DAY, available: true },
-  grid: { name: "Grid", kind: "quiz", questions: 9, questionTimeMs: 60_000, durationMs: null, endsOnMiss: false, clues: false, playsPerDay: PLAYS_PER_DAY, available: false },
+  // El Grid tiene su propio flujo (rutas /api/grid): estos campos solo describen el modo.
+  grid: { name: "Grid", kind: "quiz", questions: 9, questionTimeMs: 60_000, durationMs: null, endsOnMiss: false, clues: false, playsPerDay: 1, available: true },
   league: { name: "Jornada de liga", kind: "quiz", questions: 10, questionTimeMs: 20_000, durationMs: null, endsOnMiss: false, clues: false, playsPerDay: null, available: true },
 } as const satisfies Record<string, ModeRule>;
 
 export type ModeSlug = keyof typeof MODE_RULES;
+
+/**
+ * Grid diario (3×3): 9 intentos en total para rellenar 9 casillas. Un fallo gasta un intento
+ * pero la casilla sigue abierta. Puntos por casilla acertada y bonus por completarlo entero.
+ */
+export const GRID_RULES = {
+  guesses: 9,
+  pointsPerCell: 100,
+  perfectBonus: 150,
+} as const;
 
 /**
  * Niveles de dificultad. Cada uno sirve preguntas de un rango de dificultad (1–5) que se

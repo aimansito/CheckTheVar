@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Corners } from "@/components/brand/Logo";
 import { Game } from "@/components/game/Game";
+import { GridGame } from "@/components/game/GridGame";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ModeAbout } from "@/components/seo/ModeAbout";
@@ -46,6 +47,7 @@ async function ModeContent({ params, lang, t }: { params: PageProps<"/[lang]/jug
   const info = modeByPath((await params).modo);
   if (!info || !info.available) notFound();
   const profile = await getCurrentProfile();
+  if (info.slug === "grid" && profile) return <GridGame />;
   if (info.free || profile) return <Game mode={info.slug} defaultDifficulty={profile?.difficulty} />;
   return <AccountGate info={info} lang={lang} t={t} />;
 }

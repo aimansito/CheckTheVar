@@ -3,6 +3,7 @@ import { MODES } from "@/lib/game/modes";
 import { LOCALES, LOCALE_TAGS, localePath } from "@/lib/i18n/config";
 import { LEGAL_DOCS } from "@/lib/legal";
 import { SITE_URL } from "@/lib/site";
+import { TOPICS } from "@/lib/topics";
 
 /**
  * Páginas públicas que queremos en Google, en cada idioma y enlazadas entre sí (hreflang).
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/", 1, "daily"],
     ["/jugar", 0.9, "daily"],
     ...MODES.filter((m) => m.available).map((m): [string, number, "daily"] => [`/jugar/${m.path}`, m.slug === "daily" ? 0.9 : 0.8, "daily"]),
+    ["/preguntas", 0.8, "weekly"],
+    ...TOPICS.map((t): [string, number, "weekly"] => [`/preguntas/${t.slug}`, 0.8, "weekly"]),
     ["/ranking", 0.7, "daily"],
     ["/ligas", 0.7, "weekly"],
     ["/registro", 0.5, "monthly"],

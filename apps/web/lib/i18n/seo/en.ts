@@ -117,11 +117,75 @@ const seo: SeoTexts = {
       faq: [{ q: "Which years are the questions about?", a: "Competitions played before 1995." }],
     },
     grid: {
-      title: "Football grid",
-      description: "Name a player who matches the row and the column. Coming soon.",
-      intro: "Coming soon.",
-      points: [],
-      faq: [],
+      title: "Daily football grid: guess players by club, country and awards",
+      description:
+        "Today's football grid: a 3×3 board where you name players who match the row and the column (club, country or award). 9 guesses.",
+      intro:
+        "The grid is a daily football game: a 3×3 board with clubs on the rows and clubs, countries or awards on the columns. In each square you have to name a player who meets both conditions, for example one who played for Real Madrid and Milan.",
+      points: [
+        "A new grid every day, the same for everyone.",
+        "9 guesses to fill 9 squares; you can't repeat a player.",
+        "When you finish you see the possible answers and what percentage picked your player.",
+      ],
+      faq: [
+        { q: "How many guesses do I get?", a: "Nine. A miss uses a guess, but the square stays open so you can try another player." },
+        { q: "Which players count?", a: "The ones in the search box. Only players with their full career in our database are included." },
+      ],
+    },
+  },
+  topicsIndex: {
+    title: "Football quiz questions and answers by topic",
+    description:
+      "Football trivia questions and answers to play with friends: World Cup, Champions League, Euros, Ballon d'Or, transfers and legends. Then test yourself in the quiz.",
+    h1: "Football quiz questions and answers",
+    intro:
+      "Football trivia questions with their answer and a fun fact, sorted by topic. Use them for a quiz night with friends, to brush up, or to warm up before playing the CHECK THE VAR daily quiz.",
+    count: "{n} questions",
+  },
+  topicLabels: {
+    showAnswer: "Show answer",
+    answer: "Answer",
+    playTitle: "Up for some new questions?",
+    playText: "In the game the questions are different, they change every day and you get 20 seconds to answer.",
+    playCta: "Play now",
+    moreTopics: "More football questions",
+  },
+  topics: {
+    mundial: {
+      title: "World Cup quiz questions and answers",
+      description: "20 World Cup quiz questions with answers: winners, finals, top scorers and hosts. World Cup trivia to play with friends.",
+      h1: "World Cup quiz questions and answers",
+      intro: "Winners, finals, top scorers and stories from the World Cup, from 1930 to today. Every question has its answer and a fact about the final.",
+    },
+    champions: {
+      title: "Champions League quiz questions and answers",
+      description: "20 Champions League and European Cup quiz questions with answers: winners, finals and scorers. Champions League trivia.",
+      h1: "Champions League quiz questions and answers",
+      intro: "Finals, winners and scorers from the European Cup and the Champions League. Every question has its answer and the result of the final.",
+    },
+    eurocopa: {
+      title: "Euros quiz questions and answers",
+      description: "20 European Championship quiz questions with answers: winners, finals and scorers of every edition. Euros trivia to play with friends.",
+      h1: "Euros quiz questions and answers",
+      intro: "Winners, finals and scorers from the European Championship since 1960. Every question has its answer and a fact about the final.",
+    },
+    "balon-de-oro": {
+      title: "Ballon d'Or quiz questions and answers",
+      description: "20 quiz questions about the Ballon d'Or, the Golden Shoe and the FIFA awards, with answers. Do you know who won each year?",
+      h1: "Ballon d'Or quiz questions and answers",
+      intro: "Winners of the Ballon d'Or, the Golden Shoe and the FIFA awards. Every question has its answer and a fact about the award.",
+    },
+    fichajes: {
+      title: "Football transfer quiz questions and answers",
+      description: "20 football transfer quiz questions with answers: which club each player joined from and how much he cost. Transfer trivia.",
+      h1: "Football transfer quiz questions and answers",
+      intro: "Football's big transfers: which club each player came from, in which year and for how much. Every question has its answer.",
+    },
+    leyendas: {
+      title: "Football legends quiz questions and answers",
+      description: "20 quiz questions about football legends with answers: the careers, clubs and national teams of the greatest players in history.",
+      h1: "Football legends quiz questions",
+      intro: "Clubs, national teams and careers of the greatest players in football history. Every question has its answer and a fact.",
     },
   },
   ogTitleA: "Know your football?",

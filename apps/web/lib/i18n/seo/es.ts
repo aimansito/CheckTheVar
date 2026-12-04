@@ -133,13 +133,77 @@ const seo = {
       faq: [{ q: "¿De qué años son las preguntas?", a: "De competiciones jugadas antes de 1995." }],
     },
     grid: {
-      title: "Grid de fútbol",
-      description: "Nombra al jugador que cumpla la fila y la columna. Próximamente.",
-      intro: "Próximamente.",
-      points: [] as string[],
-      faq: [] as { q: string; a: string }[],
+      title: "Grid de fútbol diario: adivina el jugador por club, país y premios",
+      description:
+        "El Grid de fútbol de cada día: una cuadrícula de 3×3 en la que nombras a jugadores que cumplan fila y columna (club, país o premio). 9 intentos.",
+      intro:
+        "El Grid es un juego de fútbol diario: una cuadrícula de 3×3 con clubes en las filas y clubes, países o premios en las columnas. En cada casilla tienes que nombrar a un jugador que cumpla las dos condiciones, por ejemplo uno que jugara en el Real Madrid y en el Milan.",
+      points: [
+        "Un Grid nuevo cada día, igual para todos.",
+        "9 intentos para rellenar 9 casillas; no se puede repetir jugador.",
+        "Al terminar ves las respuestas posibles y qué porcentaje eligió a tu jugador.",
+      ] as string[],
+      faq: [
+        { q: "¿Cuántos intentos tengo?", a: "Nueve. Un fallo gasta un intento, pero la casilla sigue abierta para probar con otro jugador." },
+        { q: "¿Qué jugadores valen?", a: "Los que aparecen en el buscador. Solo están los jugadores con su trayectoria completa en nuestra base de datos." },
+      ] as { q: string; a: string }[],
     },
   } as Record<string, { title: string; description: string; intro: string; points: string[]; faq: { q: string; a: string }[] }>,
+  topicsIndex: {
+    title: "Preguntas de fútbol con respuestas: trivial por temas",
+    description:
+      "Preguntas de fútbol con respuestas para jugar con amigos: Mundial, Champions League, Eurocopa, Balón de Oro, fichajes y leyendas. Y después, ponte a prueba en el quiz.",
+    h1: "Preguntas de fútbol con respuestas",
+    intro:
+      "Preguntas de trivial de fútbol con su respuesta y un dato curioso, ordenadas por temas. Úsalas para un concurso con amigos, para repasar o para calentar antes de jugar el quiz diario de CHECK THE VAR.",
+    count: "{n} preguntas",
+  },
+  topicLabels: {
+    showAnswer: "Ver respuesta",
+    answer: "Respuesta",
+    playTitle: "¿Te atreves con preguntas nuevas?",
+    playText: "En el juego las preguntas son otras, cambian cada día y tienes 20 segundos para responder.",
+    playCta: "Jugar ahora",
+    moreTopics: "Más preguntas de fútbol",
+  },
+  topics: {
+    mundial: {
+      title: "Preguntas del Mundial con respuestas: trivial de la Copa del Mundo",
+      description: "20 preguntas sobre los Mundiales de fútbol con respuesta: campeones, finales, goleadores y anfitriones. Trivial del Mundial para jugar con amigos.",
+      h1: "Preguntas del Mundial con respuestas",
+      intro: "Campeones, finales, goleadores y anécdotas de la Copa del Mundo, desde 1930 hasta hoy. Cada pregunta tiene su respuesta y un dato de la final.",
+    },
+    champions: {
+      title: "Preguntas de la Champions League con respuestas",
+      description: "20 preguntas de la Champions League y la Copa de Europa con respuesta: campeones, finales y goleadores. Trivial de la Champions.",
+      h1: "Preguntas de la Champions League con respuestas",
+      intro: "Finales, campeones y goleadores de la Copa de Europa y la Champions League. Cada pregunta tiene su respuesta y el resultado de la final.",
+    },
+    eurocopa: {
+      title: "Preguntas de la Eurocopa con respuestas: trivial de la Euro",
+      description: "20 preguntas sobre la Eurocopa con respuesta: campeones, finales y goleadores de cada edición. Trivial de la Euro para jugar con amigos.",
+      h1: "Preguntas de la Eurocopa con respuestas",
+      intro: "Campeones, finales y goleadores de la Eurocopa desde 1960. Cada pregunta tiene su respuesta y un dato de la final.",
+    },
+    "balon-de-oro": {
+      title: "Preguntas del Balón de Oro con respuestas",
+      description: "20 preguntas sobre el Balón de Oro, la Bota de Oro y los premios FIFA con respuesta. ¿Sabes quién ganó cada año?",
+      h1: "Preguntas del Balón de Oro con respuestas",
+      intro: "Ganadores del Balón de Oro, la Bota de Oro y los premios de la FIFA. Cada pregunta tiene su respuesta y el dato del premio.",
+    },
+    fichajes: {
+      title: "Preguntas de fichajes de fútbol con respuestas",
+      description: "20 preguntas sobre fichajes de fútbol con respuesta: de qué club llegó cada jugador y cuánto costó. Trivial de fichajes.",
+      h1: "Preguntas de fichajes de fútbol con respuestas",
+      intro: "Los grandes fichajes del fútbol: de qué club llegó cada jugador, en qué año y por cuánto. Cada pregunta tiene su respuesta.",
+    },
+    leyendas: {
+      title: "Preguntas sobre leyendas del fútbol con respuestas",
+      description: "20 preguntas sobre leyendas del fútbol con respuesta: trayectorias, clubes y selecciones de los grandes jugadores de la historia.",
+      h1: "Preguntas sobre leyendas del fútbol",
+      intro: "Clubes, selecciones y carreras de los grandes jugadores de la historia del fútbol. Cada pregunta tiene su respuesta y un dato.",
+    },
+  } as Record<string, { title: string; description: string; h1: string; intro: string }>,
   ogTitleA: "¿Sabes de fútbol?",
   ogTitleB: "Que lo diga el VAR.",
   ogModes: "Reto diario · Adivina el jugador · Supervivencia · Ligas con amigos",

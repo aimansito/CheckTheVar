@@ -127,7 +127,8 @@ export const oauthSchema = z.object({ provider: z.enum(OAUTH_PROVIDERS) });
 
 /* ───────── Panel de administración ───────── */
 
-export const QUESTION_STATUSES = ["draft", "review", "published", "retired"] as const;
+/** "public": publicada en la web (/preguntas) con su respuesta y fuera del juego. */
+export const QUESTION_STATUSES = ["draft", "review", "published", "public", "retired"] as const;
 export type QuestionStatus = (typeof QUESTION_STATUSES)[number];
 
 export const adminQuestionUpdateSchema = z.object({
@@ -175,3 +176,14 @@ export const adminQuestionFiltersSchema = z.object({
   pagina: z.coerce.number().int().min(1).max(500).optional().catch(undefined),
 });
 export type AdminQuestionFilters = z.infer<typeof adminQuestionFiltersSchema>;
+
+/** Grid: un intento (casilla 0–8, de izquierda a derecha y de arriba abajo). */
+export const gridGuessSchema = z.object({
+  cell: z.number().int().min(0).max(8),
+  playerId: z.number().int().positive(),
+});
+
+/** Grid: búsqueda de jugadores para el autocompletado. */
+export const gridSearchSchema = z.object({
+  q: z.string().trim().min(2).max(40),
+});

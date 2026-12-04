@@ -169,4 +169,30 @@ export type GameErrorCode =
   | "daily_limit"
   | "matchday_closed"
   | "not_member"
+  | "cell_filled"
+  | "player_used"
+  | "invalid_player"
+  | "grid_unavailable"
   | "server_error";
+
+/** Grid: criterio de una fila o columna (sin respuestas). */
+export type GridCriterion =
+  | { kind: "club"; name: string; fullName: string }
+  | { kind: "nat"; code: string; name: string; nameEn: string }
+  | { kind: "award"; slug: string; name: string };
+
+export type GridCell = { playerId: number; name: string; rarity: number | null } | null;
+
+/** Estado del Grid de hoy para un jugador. `reveal` solo llega con la partida terminada. */
+export type GridState = {
+  puzzleId: number;
+  date: string;
+  number: number;
+  rows: GridCriterion[];
+  cols: GridCriterion[];
+  play: { status: "started" | "finished"; guessesLeft: number; score: number; cells: GridCell[] } | null;
+  reveal: { cell: number; total: number; examples: string[] }[] | null;
+};
+
+export type GridGuessResult = { correct: boolean; cell: number; guessesLeft: number; finished: boolean };
+export type GridPlayerOption = { id: number; name: string; fullName: string };
