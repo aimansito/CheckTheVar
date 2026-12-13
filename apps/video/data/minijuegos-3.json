@@ -1,0 +1,105 @@
+[
+  {
+    "slug": "26-grecia-euro-2004",
+    "mode_label": "Reto diario",
+    "hook": "Lisboa 2004",
+    "hook_accent": "La gran sorpresa",
+    "category_label": "Eurocopa",
+    "question": {
+      "mode": "daily",
+      "prompt": "¿Qué selección ganó la Eurocopa de 2004?",
+      "options": ["Portugal", "Grecia", "Francia"],
+      "correct_index": 1
+    },
+    "answer_title": "Grecia",
+    "explanation_es": "Ganó la final 1-0 a la anfitriona, Portugal, con gol de cabeza de Charisteas. Nadie la daba como favorita.",
+    "reels": [],
+    "cta": "¿Acertaste? Juega el reto de hoy",
+    "source": "UEFA – Final de la Eurocopa 2004 (04/07/2004, Estádio da Luz, Lisboa): Portugal 0-1 Grecia, gol de Charisteas (57')."
+  },
+  {
+    "slug": "27-pirlo-trayectoria",
+    "mode_label": "Trayectoria",
+    "hook": "¿Quién es?",
+    "hook_accent": "Trayectoria",
+    "category_label": "Leyendas",
+    "question": {
+      "mode": "career-path",
+      "prompt": "Sus clubes, sin contar cesiones. ¿Quién es?",
+      "clubs": [
+        { "years": "1995–1998", "club": "Brescia" },
+        { "years": "1998–2001", "club": "Inter de Milán" },
+        { "years": "2001–2011", "club": "AC Milan" },
+        { "years": "2011–2015", "club": "Juventus" },
+        { "years": "2015–2017", "club": "New York City" }
+      ]
+    },
+    "answer_title": "Andrea Pirlo",
+    "explanation_es": "Campeón del mundo con Italia en 2006 y dos veces campeón de Europa con el Milan (2003 y 2007).",
+    "reels": [],
+    "cta": "¿Acertaste? Juega a Trayectoria",
+    "source": "Historial oficial de Brescia, Inter, AC Milan, Juventus y New York City FC; FIFA – Mundial 2006; UEFA – finales de Champions 2003 y 2007."
+  },
+  {
+    "slug": "28-buffon-adivina",
+    "mode_label": "Adivina el jugador",
+    "hook": "Adivina",
+    "hook_accent": "el jugador",
+    "category_label": "Leyendas",
+    "question": {
+      "mode": "guess-player",
+      "prompt": "¿Quién es? Cada pista lo pone más fácil.",
+      "clues": [
+        "Portero que debutó en el Parma con 17 años",
+        "Fichó por la Juventus en 2001",
+        "Jugó una temporada en el PSG (2018-19)",
+        "Campeón del mundo con Italia en 2006"
+      ]
+    },
+    "answer_title": "Gianluigi Buffon",
+    "explanation_es": "Es el jugador con más partidos en la historia de la Serie A. Con Italia ganó el Mundial de 2006.",
+    "reels": [],
+    "cta": "¿Acertaste? Juega a Adivina el jugador",
+    "source": "Parma, Juventus y PSG – ficha de Gianluigi Buffon; Lega Serie A – récord de partidos; FIFA – Mundial 2006."
+  },
+  {
+    "slug": "29-final-1999-supervivencia",
+    "mode_label": "Supervivencia",
+    "hook": "Camp Nou 1999",
+    "hook_accent": "Final de infarto",
+    "category_label": "Champions",
+    "question": {
+      "mode": "survival",
+      "questions": [
+        { "prompt": "¿Quién ganó la Champions de 1999 con dos goles en el descuento?", "options": ["Bayern", "Man United", "Juventus"], "correct_index": 1 },
+        { "prompt": "¿En qué estadio se jugó esa final?", "options": ["Wembley", "San Siro", "Camp Nou"], "correct_index": 2 },
+        { "prompt": "¿Quién marcó el 2-1 en el minuto 93?", "options": ["Sheringham", "Solskjær", "Beckham"], "correct_index": 1 }
+      ]
+    },
+    "answer_title": "Ole Gunnar Solskjær",
+    "explanation_es": "Sheringham empató en el 91 y Solskjær marcó el 2-1 en el 93. El United le dio la vuelta al Bayern en tres minutos.",
+    "reels": [],
+    "cta": "¿Acertaste? Juega a Supervivencia",
+    "source": "UEFA – Final de la Champions League 1999 (26/05/1999, Camp Nou, Barcelona): Manchester United 2-1 Bayern de Múnich, goles de Sheringham (90+1') y Solskjær (90+3')."
+  },
+  {
+    "slug": "30-pele-maradona-mas-o-menos",
+    "mode_label": "Más o menos",
+    "hook": "Leyendas",
+    "hook_accent": "¿Más o menos?",
+    "category_label": "Mundial",
+    "question": {
+      "mode": "higher-lower",
+      "prompt": "¿Pelé ganó MÁS o MENOS Mundiales que Maradona?",
+      "reference": { "name": "Diego Maradona", "detail": "Argentina · 1977–1994", "value": "1 Mundial" },
+      "target": { "name": "Pelé", "detail": "Brasil · 1957–1971", "value": "?" },
+      "target_value": "3 Mundiales",
+      "answer": "MÁS"
+    },
+    "answer_title": "Más: 3 Mundiales",
+    "explanation_es": "Pelé ganó los Mundiales de 1958, 1962 y 1970. Maradona, el de México 1986.",
+    "reels": [],
+    "cta": "¿Acertaste? Juega a Más o menos",
+    "source": "FIFA – Palmarés de la Copa Mundial (Brasil 1958, 1962 y 1970; Argentina 1986)."
+  }
+]

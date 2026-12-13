@@ -11,7 +11,7 @@ import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_PARAM, isLocale, localePath, spli
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 /** Rutas que no llevan idioma: panel, API, enlaces de auth y ficheros de metadatos. */
-const NO_LOCALE = /^\/(admin|api|auth|robots\.txt|sitemap\.xml|icon|apple-icon|favicon)(\/|$|\.)/;
+const NO_LOCALE = /^\/(admin|api|auth|_vercel|robots\.txt|sitemap\.xml|manifest\.webmanifest|icon|apple-icon|favicon)(\/|$|\.)/;
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 /**
@@ -33,6 +33,11 @@ export async function proxy(request: NextRequest) {
 
   if (localized) {
     // /es/... es la versión interna del español: la URL pública va sin prefijo.
+    // Excepción: las imágenes al compartir. Next escribe su dirección con la ruta interna
+    // (/es/.../opengraph-image) y hay redes (WhatsApp…) que no siguen redirecciones de imágenes.
+    if (pathname.startsWith("/es/") && /\/(opengraph|twitter)-image/.test(pathname)) {
+      return NextResponse.next();
+    }
     if (pathname === "/es" || pathname.startsWith("/es/")) {
       const url = request.nextUrl.clone();
       url.pathname = pathname.slice(3) || "/";
@@ -121,6 +126,7 @@ async function isAdmin(userId: string): Promise<boolean> {
 }
 
 export const config = {
-  // Todo menos estáticos e imágenes.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|wav|mp4)$).*)"],
+  // Todo menos estáticos, imágenes y las rutas internas de Vercel (/_vercel/insights de
+  // Analytics): si pasaran por aquí, se redirigirían o reescribirían a /en/_vercel o /es/_vercel.
+  matcher: ["/((?!_next/static|_next/image|_vercel|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|wav|mp4)$).*)"],
 };

@@ -42,7 +42,7 @@ export function ModeAbout({ info, lang, t }: { info: ModeInfo; lang: Locale; t: 
           </Link>{" "}
           / <span className="text-text">{name}</span>
         </nav>
-        <h2 className="mt-3 font-display text-4xl uppercase leading-none">{seo.title}</h2>
+        <h1 className="mt-3 font-display text-4xl uppercase leading-none">{seo.title}</h1>
         <p className="mt-4 text-muted">{seo.intro}</p>
 
         {seo.points.length > 0 && (

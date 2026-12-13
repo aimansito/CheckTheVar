@@ -15,8 +15,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 
 const clips = process.argv.includes("--clips");
-const compositionId = clips ? "ClipShort" : "QuizShort";
-const propsPath = resolve(root, arg("props") ?? (clips ? "data/clips.json" : "data/lote.json"));
+// --rapida: "Ronda rápida" (5 preguntas seguidas) → data/ronda-rapida.json → out/rapida/
+const rapid = process.argv.includes("--rapida");
+const compositionId = rapid ? "RapidFire" : clips ? "ClipShort" : "QuizShort";
+const propsPath = resolve(root, arg("props") ?? (rapid ? "data/ronda-rapida.json" : clips ? "data/clips.json" : "data/lote.json"));
 const only = arg("only");
 const stillsOnly = process.argv.includes("--stills");
 const coversOnly = process.argv.includes("--covers");
@@ -24,7 +26,7 @@ const frames = arg("frames")?.split(",").map(Number) ?? [30, 180, 268, 360, 430]
 const items = JSON.parse(readFileSync(propsPath, "utf8")).filter((it) => !only || it.slug === only);
 if (items.length === 0) throw new Error("No hay preguntas que renderizar.");
 
-const outDir = join(root, "out", clips ? "clips" : "");
+const outDir = join(root, "out", rapid ? "rapida" : clips ? "clips" : "");
 mkdirSync(outDir, { recursive: true });
 
 console.log("Empaquetando…");
@@ -37,7 +39,7 @@ for (const item of items) {
   if (coversOnly) {
     // Portada para TikTok: pregunta visible, sin respuesta.
     const output = join(outDir, "portadas", `${item.slug}.png`);
-    await renderStill({ composition, serveUrl, inputProps, frame: clips ? 110 : 100, output });
+    await renderStill({ composition, serveUrl, inputProps, frame: rapid ? 20 : clips ? 110 : 100, output });
     console.log(`✓ ${output}`);
     continue;
   }

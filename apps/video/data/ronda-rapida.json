@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "31-rapida-mundiales",
+    "theme": "Especial Mundial",
+    "questions": [
+      { "prompt": "¿Quién ganó el Mundial de 2010?", "options": ["Países Bajos", "España", "Alemania"], "correct_index": 1 },
+      { "prompt": "¿Dónde se jugó el Mundial de 2014?", "options": ["Brasil", "Argentina", "Rusia"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó el Mundial de 1998?", "options": ["Brasil", "Italia", "Francia"], "correct_index": 2 },
+      { "prompt": "¿Cuántos Mundiales tiene Brasil?", "options": ["4", "5", "6"], "correct_index": 1 },
+      { "prompt": "¿Quién ganó el Mundial de 2022?", "options": ["Argentina", "Francia", "Croacia"], "correct_index": 0 }
+    ],
+    "source": "FIFA – palmarés de la Copa Mundial (2010 España, 2014 sede Brasil, 1998 Francia, Brasil 1958/62/70/94/2002, 2022 Argentina)."
+  },
+  {
+    "slug": "32-rapida-champions",
+    "theme": "Especial Champions",
+    "questions": [
+      { "prompt": "¿Quién ganó la primera Copa de Europa (1956)?", "options": ["Real Madrid", "Benfica", "Milan"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó la Champions de 2004?", "options": ["Mónaco", "Oporto", "Deportivo"], "correct_index": 1 },
+      { "prompt": "¿Quién ganó la Champions de 2010?", "options": ["Bayern", "Barça", "Inter"], "correct_index": 2 },
+      { "prompt": "¿Quién ganó la Champions de 2012?", "options": ["Chelsea", "Bayern", "Real Madrid"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó la Champions de 2015?", "options": ["Juventus", "Barça", "Real Madrid"], "correct_index": 1 }
+    ],
+    "source": "UEFA – finales: 1956 Real Madrid 4-3 Reims; 2004 Oporto 3-0 Mónaco; 2010 Inter 2-0 Bayern; 2012 Chelsea 1-1 Bayern (penaltis); 2015 Barcelona 3-1 Juventus."
+  },
+  {
+    "slug": "33-rapida-balon-de-oro",
+    "theme": "Especial Balón de Oro",
+    "questions": [
+      { "prompt": "¿Quién ganó el Balón de Oro 1998?", "options": ["Zidane", "Ronaldo", "Šuker"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó el Balón de Oro 2001?", "options": ["Raúl", "Owen", "Kahn"], "correct_index": 1 },
+      { "prompt": "¿Quién ganó el Balón de Oro 2005?", "options": ["Lampard", "Gerrard", "Ronaldinho"], "correct_index": 2 },
+      { "prompt": "¿Quién ganó el Balón de Oro 2008?", "options": ["Cristiano", "Messi", "Torres"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó el Balón de Oro 2024?", "options": ["Vinícius", "Rodri", "Bellingham"], "correct_index": 1 }
+    ],
+    "source": "France Football – Ballon d'Or 1998 (Zidane), 2001 (Owen), 2005 (Ronaldinho), 2008 (Cristiano Ronaldo), 2024 (Rodri)."
+  },
+  {
+    "slug": "34-rapida-eurocopas",
+    "theme": "Especial Eurocopa",
+    "questions": [
+      { "prompt": "¿Quién ganó la Euro 1992?", "options": ["Alemania", "Dinamarca", "Países Bajos"], "correct_index": 1 },
+      { "prompt": "¿Cómo acabó la final de la Euro 2012?", "options": ["España 4-0 Italia", "España 1-0 Italia", "España 2-1 Italia"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó la Euro 2016?", "options": ["Francia", "Gales", "Portugal"], "correct_index": 2 },
+      { "prompt": "¿Quién ganó la Euro 2020?", "options": ["Italia", "Inglaterra", "España"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó la Euro 2024?", "options": ["Inglaterra", "España", "Francia"], "correct_index": 1 }
+    ],
+    "source": "UEFA – finales de la Eurocopa: 1992 Dinamarca 2-0 Alemania; 2012 España 4-0 Italia; 2016 Portugal 1-0 Francia; 2020 Italia 1-1 Inglaterra (penaltis); 2024 España 2-1 Inglaterra."
+  },
+  {
+    "slug": "35-rapida-leyendas",
+    "theme": "Especial Leyendas",
+    "questions": [
+      { "prompt": "¿En qué club italiano jugó Maradona?", "options": ["Juventus", "Nápoles", "Milan"], "correct_index": 1 },
+      { "prompt": "¿Con qué dorsal se hizo famoso Cruyff?", "options": ["10", "9", "14"], "correct_index": 2 },
+      { "prompt": "¿Cuántos Balones de Oro ganó Van Basten?", "options": ["3", "2", "1"], "correct_index": 0 },
+      { "prompt": "¿Con qué selección jugó Eusébio?", "options": ["Brasil", "Portugal", "Mozambique"], "correct_index": 1 },
+      { "prompt": "¿En qué club debutó Messi como profesional?", "options": ["Newell's", "River", "Barça"], "correct_index": 2 }
+    ],
+    "source": "SSC Napoli (Maradona 1984-1991); Cruyff y el 14 (Ajax y Países Bajos); Ballon d'Or 1988, 1989 y 1992 (Van Basten); FPF (Eusébio, 64 partidos con Portugal); FC Barcelona (debut de Messi en 2004)."
+  }
+]

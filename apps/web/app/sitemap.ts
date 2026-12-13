@@ -28,10 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.1,
   }));
 
+  // Fecha de última actualización: las páginas diarias cambian cada día; el resto, con cada versión.
+  const today = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date()));
   return [...pages.flatMap(([path, priority, changeFrequency]) => {
     const languages = Object.fromEntries(LOCALES.map((l) => [LOCALE_TAGS[l], `${SITE_URL}${localePath(l, path)}`]));
     return LOCALES.map((lang) => ({
       url: `${SITE_URL}${localePath(lang, path)}`,
+      lastModified: today,
       changeFrequency,
       // El español es el idioma principal: las otras versiones, un poco por debajo.
       priority: lang === "es" ? priority : Math.round(priority * 0.9 * 10) / 10,

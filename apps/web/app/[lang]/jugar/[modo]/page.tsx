@@ -60,7 +60,7 @@ function AccountGate({ info, lang, t }: { info: ModeInfo; lang: Locale; t: Dicti
       <div className="scanlines relative overflow-hidden rounded-2xl border border-line bg-screen p-6 text-center">
         <Corners />
         <p className="relative text-xs font-bold uppercase tracking-wider text-var">{t.play.onlyAccount}</p>
-        <h1 className="relative mt-2 font-display text-4xl uppercase">{text.name}</h1>
+        <h2 className="relative mt-2 font-display text-4xl uppercase">{text.name}</h2>
         <p className="relative mt-3 text-sm text-muted">{text.howTo}</p>
         <p className="relative mt-3 text-sm text-muted">{t.play.gateText}</p>
         <div className="relative mt-5 flex flex-wrap justify-center gap-3">

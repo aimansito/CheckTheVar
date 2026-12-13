@@ -96,7 +96,7 @@ export function GridGame() {
     <div className="mx-auto w-full max-w-2xl px-4 py-8">
       <div className="text-center">
         <p className="text-sm font-bold uppercase tracking-wider text-var">{fmt(t.grid.number, { n: state.number })}</p>
-        <h1 className="font-display text-5xl uppercase leading-none">{t.grid.title}</h1>
+        <h2 className="font-display text-5xl uppercase leading-none">{t.grid.title}</h2>
         <p className="mx-auto mt-3 max-w-lg text-sm text-muted">{t.grid.help}</p>
       </div>
 

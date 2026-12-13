@@ -344,9 +344,9 @@ export function Game({
           {t.categories[q.category] ?? q.category} ·{" "}
           {isText ? t.game.written : t.game.pickOne}
         </p>
-        <h1 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
+        <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
           {q.prompt}
-        </h1>
+        </h2>
       </div>
 
       {phase.kind === "question" && (
@@ -485,9 +485,9 @@ function Setup({
     <div className="mx-auto w-full max-w-xl px-4 py-8">
       <div className="scanlines relative overflow-hidden rounded-2xl border border-line bg-screen px-6 py-6 text-center">
         <Corners />
-        <h1 className="relative font-display text-4xl uppercase leading-none">
+        <h2 className="relative font-display text-4xl uppercase leading-none">
           {modeName}
-        </h1>
+        </h2>
         <p className="relative mt-2 text-sm text-muted">{howTo}</p>
         {playsPerDay && (
           <p className="relative mt-3 text-xs font-bold uppercase tracking-wider text-var">
