@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "36-rapida-laliga",
+    "theme": "Especial LaLiga",
+    "questions": [
+      { "prompt": "¿Quién ganó LaLiga 1999-2000?", "options": ["Barça", "Deportivo", "Valencia"], "correct_index": 1 },
+      { "prompt": "¿Quién ganó LaLiga 2003-04?", "options": ["Valencia", "Real Madrid", "Barça"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó LaLiga 2013-14?", "options": ["Barça", "Real Madrid", "Atlético"], "correct_index": 2 },
+      { "prompt": "¿Cuántos goles de Liga marcó Messi en la 2011-12?", "options": ["50", "46", "48"], "correct_index": 0 },
+      { "prompt": "¿Quién es el máximo goleador histórico de LaLiga?", "options": ["Cristiano", "Messi", "Zarra"], "correct_index": 1 }
+    ],
+    "source": "LaLiga – campeones 1999-00 (Deportivo), 2003-04 (Valencia), 2013-14 (Atlético de Madrid); Messi 50 goles en 2011-12 y 474 en total (récord)."
+  },
+  {
+    "slug": "37-rapida-premier",
+    "theme": "Especial Premier",
+    "questions": [
+      { "prompt": "¿Quién ganó la primera Premier (1992-93)?", "options": ["Blackburn", "Arsenal", "Man United"], "correct_index": 2 },
+      { "prompt": "¿Qué equipo acabó invicto la Premier 2003-04?", "options": ["Arsenal", "Chelsea", "Man United"], "correct_index": 0 },
+      { "prompt": "¿Quién ganó la Premier 2015-16?", "options": ["Tottenham", "Leicester", "Arsenal"], "correct_index": 1 },
+      { "prompt": "¿Cuántos goles marcó Haaland en la Premier 2022-23?", "options": ["34", "38", "36"], "correct_index": 2 },
+      { "prompt": "¿Quién es el máximo goleador histórico de la Premier?", "options": ["Shearer", "Rooney", "Kane"], "correct_index": 0 }
+    ],
+    "source": "Premier League – campeones 1992-93 (Manchester United), 2003-04 (Arsenal, 38 partidos sin perder), 2015-16 (Leicester); Haaland 36 goles en 2022-23 (récord); Shearer 260 goles."
+  },
+  {
+    "slug": "38-rapida-fichajes",
+    "theme": "Especial Fichajes",
+    "questions": [
+      { "prompt": "¿A qué club se fue Figo desde el Barça en 2000?", "options": ["Inter", "Real Madrid", "Benfica"], "correct_index": 1 },
+      { "prompt": "¿De qué club fichó el Madrid a Cristiano en 2009?", "options": ["Man United", "Sporting", "Chelsea"], "correct_index": 0 },
+      { "prompt": "¿Qué club pagó 222 millones por Neymar?", "options": ["Real Madrid", "Man City", "PSG"], "correct_index": 2 },
+      { "prompt": "¿A qué club se fue Cristiano en 2018?", "options": ["PSG", "Juventus", "Man United"], "correct_index": 1 },
+      { "prompt": "¿De qué club llegó Bellingham al Madrid?", "options": ["Dortmund", "Liverpool", "Birmingham"], "correct_index": 0 }
+    ],
+    "source": "Traspasos oficiales: Figo Barcelona→Real Madrid (2000); Cristiano Manchester United→Real Madrid (2009) y Real Madrid→Juventus (2018); Neymar Barcelona→PSG por 222 M€ (2017); Bellingham Borussia Dortmund→Real Madrid (2023)."
+  },
+  {
+    "slug": "39-rapida-seleccion-espanola",
+    "theme": "Especial La Roja",
+    "questions": [
+      { "prompt": "¿Quién marcó en la final de la Euro 2008?", "options": ["Villa", "Xavi", "Torres"], "correct_index": 2 },
+      { "prompt": "¿Quién marcó el gol de la final del Mundial 2010?", "options": ["Iniesta", "Villa", "Puyol"], "correct_index": 0 },
+      { "prompt": "¿Quién era el seleccionador en el Mundial 2010?", "options": ["Luis Aragonés", "Del Bosque", "Camacho"], "correct_index": 1 },
+      { "prompt": "¿Quién es el máximo goleador histórico de España?", "options": ["Raúl", "Torres", "David Villa"], "correct_index": 2 },
+      { "prompt": "¿Quién marcó el 2-1 en la final de la Euro 2024?", "options": ["Oyarzabal", "Morata", "Olmo"], "correct_index": 0 }
+    ],
+    "source": "RFEF/UEFA/FIFA – final Euro 2008 (Torres, 1-0 a Alemania); final Mundial 2010 (Iniesta, 1-0 a Países Bajos, seleccionador Vicente del Bosque); David Villa 59 goles con España; final Euro 2024 (Oyarzabal, 2-1 a Inglaterra)."
+  },
+  {
+    "slug": "40-rapida-goleadores-mundial",
+    "theme": "Goleadores del Mundial",
+    "questions": [
+      { "prompt": "¿Cuántos goles marcó Just Fontaine en el Mundial 1958?", "options": ["11", "13", "15"], "correct_index": 1 },
+      { "prompt": "¿Quién fue el máximo goleador del Mundial 2002?", "options": ["Klose", "Rivaldo", "Ronaldo"], "correct_index": 2 },
+      { "prompt": "¿Quién fue el máximo goleador del Mundial 2018?", "options": ["Kane", "Griezmann", "Lukaku"], "correct_index": 0 },
+      { "prompt": "¿Quién fue el máximo goleador del Mundial 2022?", "options": ["Messi", "Mbappé", "Giroud"], "correct_index": 1 },
+      { "prompt": "¿Quién es el máximo goleador histórico de los Mundiales?", "options": ["Ronaldo", "Müller", "Klose"], "correct_index": 2 }
+    ],
+    "source": "FIFA – Bota de Oro: Fontaine 13 goles (1958), Ronaldo 8 (2002), Kane 6 (2018), Mbappé 8 (2022); Klose 16 goles en Mundiales (récord)."
+  }
+]
